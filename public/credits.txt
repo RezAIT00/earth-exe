@@ -1,0 +1,1959 @@
+EARTH.EXE  /  Art, sources and licenses
+An original, fictional interactive city disaster simulation.
+The city model, structural response, resident counts and cost estimates are artistic approximations. They must not be used for planning, hazard assessment or emergency response.
+No affiliation with or endorsement by geographic data providers or other credited organizations is implied.
+
+GEOGRAPHIC DATA
+Geographic database license
+
+nyc.json, chicago.json, sf.json, evanston.json and landmarks.json are adaptations of OpenStreetMap data.
+© OpenStreetMap contributors. Available under the Open Data Commons Open
+Database License (ODbL) 1.0. The data are provided in editable JSON.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The six skyline maps in this directory are also adaptations of
+OpenStreetMap data under ODbL 1.0, from OpenFreeMap vector tiles using
+the OpenMapTiles schema. Download the editable JSON files in Credits.
+Distances are local metres east and south
+of the latitude and longitude in each file. The optional fringe contains
+the surrounding terrain and a byte array of OSK1 background rooftops.
+The paired g*.webp ground images in fringe/ share these map sources.
+
+g2643743.json     London
+g2988507.json     Paris
+g1880252.json     Singapore
+g1796236.json     Shanghai
+g1850147.json     Tokyo
+g292223.json      Dubai
+
+Additional credits
+OpenFreeMap (vector tile hosting) https://openfreemap.org/
+© OpenMapTiles (tile schema) https://openmaptiles.org/
+OpenStreetMap via Overpass https://overpass-api.de/
+Wikidata (structured facts, CC0) https://www.wikidata.org/wiki/Wikidata:Copyright
+DataSF (roof statistics, PDDL) https://data.sf.gov/d/ynuv-fyni
+City of Evanston, Illinois, Open Data, building outlines and storey counts
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+The Evanston district combines these data with OSM. The game simplifies
+and aligns geometry, filters duplicates and estimates missing heights.
+
+Coordinates, footprints, heights, street widths, bridge flags, shorelines
+and land cover have been adapted for a simulation. Some values are estimated.
+See docs/geo.md in the source distribution for processing and provenance.
+The distant urban textures and building samples in fringe also use these sources. The local database files are available in geo/ and fringe/ under the same ODbL 1.0 terms.
+Additional Manhattan roof profiles in geo/nyc-survey.json are simplified and aligned to the district using building surveys from NYC Open Data, NYC Office of Technology and Innovation, 3-D Building Model.
+https://data.cityofnewyork.us/City-Government/3-D-Building-Model/tnru-abg2
+World city names and approximate centers © GeoNames. Adapted from cities15000, with filtered entries, rounded coordinates and a local search index. CC BY 4.0.
+https://download.geonames.org/export/dump/  /  https://creativecommons.org/licenses/by/4.0/
+
+ORTHOPHOTOS AND REGIONAL SURFACES
+Lower Manhattan roof surfaces use the 2018 full true orthoimagery, New York State Orthoimagery Program and NYC OTI. © City of New York, CC BY 4.0. Survey reprojected, cropped, exposure balanced and masked to the game geometry.
+https://maps.nyc.gov/tiles/#license  https://creativecommons.org/licenses/by/4.0/
+https://orthos.its.ny.gov/arcgis/rest/services/wms/2018/MapServer
+Other built-in roofs and landscape textures use public domain USDA National Agriculture Imagery Program (NAIP) aerial photography. Local reprojection, colour correction and masks for this simulation.
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+
+ORBITAL IMAGE SOURCES
+NASA Earth Observatory. Blue Marble Next Generation (Reto Stöckli), Blue Marble cloud composite (Reto Stöckli and Robert Simmon), Black Marble 2016 night lights (Suomi NPP VIIRS team), GEBCO topography and bathymetry. Cropped, reprojected and processed into map textures.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+
+ARCHITECTURE, SKY AND GRAPHICS
+Power illustrations and eight facade textures plus rooftop material created with OpenAI ImageGen. City thumbnails are captures from the real-time renderer.
+Clouds from Kloofendal 48d Partly Cloudy (Pure Sky) and Kloofendal 38d Partly Cloudy (Pure Sky), Greg Zaal and Jarod Guest, Poly Haven, CC0 1.0.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+
+Concrete Debris by Amal Kumar, Poly Haven, CC0 1.0. https://polyhaven.com/a/concrete_debris
+Rubble by Amal Kumar, Poly Haven, CC0 1.0. https://polyhaven.com/a/rubble
+Worn Asphalt by Amal Kumar, Poly Haven, CC0 1.0. https://polyhaven.com/a/worn_asphalt
+Qwantani Sunset (Pure Sky) by Greg Zaal, Jarod Guest, Poly Haven, CC0 1.0. https://polyhaven.com/a/qwantani_sunset_puresky
+Approaching Storm by Greg Zaal, Poly Haven, CC0 1.0. https://polyhaven.com/a/approaching_storm
+
+
+Botany - park understory and street planting
+
+Powered by Poly Haven
+https://polyhaven.com/license
+The source textures listed below are dedicated to the public domain under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01 - Rico Cilliers
+https://polyhaven.com/a/shrub_01
+Broad leaves and branch sprays
+
+Periwinkle Plant - Amal Kumar
+https://polyhaven.com/a/periwinkle_plant
+Oval leaves and flowers
+
+Fern 02 - Rob Tuytel (scan), Rico Cilliers (modeling)
+https://polyhaven.com/a/fern_02
+Fern fronds
+
+Grass Medium 01 - Rob Tuytel (photography), Rico Cilliers (modeling)
+https://polyhaven.com/a/grass_medium_01
+Grass blades, tufts and seed heads
+
+Flower Gazania - James Ray Cock (modeling), Jenelle van Heerden (photography)
+https://polyhaven.com/a/flower_gazania
+Daisy-like blooms
+
+The game ships a single locally packed atlas at public/botany/beds.webp.
+The offline generator in tools/botany/atlas.ts extracts individual plants and
+leaves from the 1K diffuse and opacity maps, composes sprays and clumps, adds
+procedural material textures and extends colors into transparent edges for
+mipmaps. All planting geometry, fencing and containers are generated in code.
+
+Source file patterns use the last path component of each asset link as {id}.
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/{id}/{id}_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/png/1k/{id}/{id}_alpha_1k.png
+Periwinkle Plant uses the following opacity map.
+https://dl.polyhaven.org/file/ph-assets/Models/png/1k/periwinkle_plant/periwinkle_plant_opacity_1k.png
+
+The perennial drifts were inspired by the gardens at The Battery.
+https://www.thebattery.org/about-us/gardens/
+Planting is illustrative and follows the project's existing map polygons.
+No imagery from The Battery is included.
+
+Run tsx tools/botany/atlas.ts to rebuild the atlas.
+Run tsx --test tests/botany/botany.test.ts to check behavior.
+Run tsx tools/botany/audit.ts to check planting against the three city maps.
+
+Evanston garden boundaries
+
+The grain atlas in public/boundaries/grain.webp combines cropped, resampled
+and tone-adjusted grayscale details from two CC0 diffuse texture scans.
+
+Wood Planks Grey by Rob Tuytel, Poly Haven
+https://polyhaven.com/a/wood_planks_grey
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_diff_1k.jpg
+
+Red Bricks 04 by Rob Tuytel, Poly Haven
+https://polyhaven.com/a/red_bricks_04
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_bricks_04/red_bricks_04_diff_1k.jpg
+
+Both scans are dedicated to the public domain under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+All lettering, ornamental details, gates, fences and mailboxes were made for
+this scene. Locations and house numbers are illustrative. Site placement uses
+the shared Evanston district map. See the district credits for its data sources.
+
+Windfall, drifting leaves and street litter
+
+Leaf photographs and opacity maps by Rico Cilliers, published by Poly Haven
+under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01
+https://polyhaven.com/a/shrub_01
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_alpha_1k.jpg
+
+Shrub 04
+https://polyhaven.com/a/shrub_04
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_alpha_1k.jpg
+
+The project reuses the street tree source textures. The offline tool
+tools/breeze/sheet.ts isolates five leaf blades, aligns their midribs,
+adjusts the dry colours and packs public/breeze/windfall.webp. The two
+paper scraps, fictional printing and seed tuft are original procedural art.
+The district's credited road data determines where the windfall collects.
+
+Bridge models and materials
+
+Local assets
+
+Granite Wall by Dimitrios Savva, Poly Haven, CC0 1.0
+https://polyhaven.com/a/granite_wall
+https://polyhaven.com/license
+The local files public/bridges/diff.webp and public/bridges/nor_gl.webp derive
+from the 1K diffuse and OpenGL normal maps. tools/bridges/material.mjs resizes
+them to 768 pixels, adjusts the diffuse color and encodes WebP.
+
+Worn Asphalt by Amal Kumar, Poly Haven, CC0 1.0
+https://polyhaven.com/a/worn_asphalt
+The decks share the existing public/materials/worn_asphalt-diff.webp.
+
+Geographic data
+
+Bridge locations, shorelines, roadway bearings and approach alignments are
+adapted from the local public/geo district data. © OpenStreetMap contributors,
+ODbL 1.0. See public/geo/LICENSE.txt for the complete database credits.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Architectural references
+
+The bridge geometry, material shaders, ornamental motifs and motion are
+procedurally authored for the simulation. The sources below were consulted
+for physical dimensions and architectural features. No photographs or plans
+from these publications are included in the models.
+
+Brooklyn Bridge
+NYC DOT, Brooklyn Bridge and 2025 bridge report, tower elevations on page 18
+https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml
+https://www.nyc.gov/html/dot/downloads/pdf/dot_bridgereport2025.pdf
+National Park Service, Historic American Engineering Record NY-18, pages 3–4
+https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1234/data/ny1234data.pdf
+NYC Landmarks Preservation Commission, Brooklyn Bridge presentation
+https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20180710/Brooklyn%20Bridge.pdf
+
+Manhattan Bridge
+https://www.nyc.gov/html/dot/html/infrastructure/manhattan-bridge.shtml
+https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/manhattan-bridge
+
+San Francisco–Oakland Bay Bridge, western double suspension crossing
+US Geological Survey, Circular 947, figure D2
+https://pubs.usgs.gov/circ/1987/0947/report.pdf
+Structural Engineers Association of Northern California
+https://legacy.seaonc.org/structure/bay-bridge/
+National Park Service, Historic American Engineering Record, tunnel portal
+https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca1300/ca1352/data/ca1352data.pdf
+The approximate portal hillside uses coastlines sampled from the existing
+public/fringe/sf.webp regional map. Heights are illustrative.
+
+Chicago River bridges
+https://chicago.gov/city/en/sites/chicagoriverwalk/home/learn.html
+https://www.architecture.org/online-resources/buildings-of-chicago/michigan-avenue-bridge-dusable-bridge
+https://www.bridgehousemuseum.org/about-the-bridge
+https://www.aisc.org/contentassets/0dc4e4166311468783b9dd69dc6c00bb/f115-21.pdf
+
+Model scope
+
+Grades and approaches are adjusted to meet the simulation's flat street grid.
+Chicago structures use single roadway elevations for the existing traffic
+network. The DuSable bridgehouse carvings are original decorative reliefs.
+The Wells Street elevated tracks extend a short way into each bank. Vehicle
+meshes on the suspension decks come from the local traffic system. Impacts
+use a deterministic visual model of members falling under gravity.
+
+Evanston residential canopy
+
+Poly Haven scans, CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Trident Maple Bark, Charlotte Baglioni
+https://polyhaven.com/a/trident_maple_bark
+
+Bark Willow 02, Charlotte Baglioni
+https://polyhaven.com/a/bark_willow_02
+
+Jolcham Oak Bark 01, Charlotte Baglioni
+https://polyhaven.com/a/jolcham_oak_bark_01
+
+Sakura Bark, Charlotte Baglioni
+https://polyhaven.com/a/sakura_bark
+
+Moss Wood, Rob Tuytel
+https://polyhaven.com/a/moss_wood
+
+Wood Chip Path, Dimitrios Savva
+https://polyhaven.com/a/wood_chip_path
+
+The close bark sheets use 2K JPEG scans. The mature maple combines
+the trident maple colour with the willow's deep furrows. The broad oak
+uses the Jolcham oak scan and the flowering tree uses Sakura Bark.
+Diffuse colour and the occlusion channel of the ARM map form bark.webp.
+The red and blue channels of relief.webp hold the OpenGL normal's X and
+Y components and green stores the displacement scan. The shader samples
+it for vertex displacement in both the visible and shadow passes, and for
+parallax and shading of grooves between the rings.
+
+Moss Wood's 1K diffuse map supplies a mirrored crop from inside one
+board for moss.webp. Wood Chip Path's 1K diffuse and ambient occlusion
+maps supply mulch.webp.
+
+ambientCG scans by Lennart Demes, CC0 1.0 Universal
+https://docs.ambientcg.com/license/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Leaf Set 027
+https://ambientcg.com/view?id=LeafSet027
+https://ambientcg.com/get?file=LeafSet027_1K-JPG.zip
+
+Leaf Set 016
+https://ambientcg.com/view?id=LeafSet016
+https://ambientcg.com/get?file=LeafSet016_1K-JPG.zip
+
+The offline atlas builder uses color, opacity and OpenGL normals from
+these scans. It recolors maple and oak leaves for summer, grades their
+lighting individually and places them on procedural twigs. Cherry flowers
+are original drawings. The five columns of shoots.webp contain individual
+leaves or flowers and increasingly dense shoots, in three species rows.
+The matching blades.webp stores the rotated normal components of each
+blade, including the scanned veins, and a derived light transmission mask.
+
+The six boughs in boughs.webp reuse the scanned and drawn silhouettes
+from shoots.webp. Each branch is a depth-tested projection of a procedural
+3D leaf arrangement with sky visibility estimated through a voxel grid.
+Red and blue encode the local direction of the leaf clusters, green stores
+shaded blade brightness, and alpha stores supersampled coverage. The shader
+uses these data to light the clusters in the scene. No reference footage or
+commercial tree models are embedded.
+
+Rebuild from the repository root using the local TypeScript runner, in order.
+tsx tools/canopy/atlas.ts
+tsx tools/canopy/boughs.ts
+
+For a comparison build, append --proof to both commands. The seven maps
+will be written to artifacts/foliageD/canopy/textures/out/ and the bough
+builder will read shoots.webp from the same directory.
+
+US Department of Agriculture, National Agriculture Imagery Program
+Public domain United States aerial imagery, via the NAIP Plus ImageServer
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+The cover.json grid stores a 4-bit vegetation estimate per 10 m cell
+derived from the Evanston orthophoto. It contains no source imagery.
+
+Planting uses the shared district geometry at runtime, including data
+from © OpenStreetMap contributors (ODbL 1.0) and City of Evanston Open
+Data. See public/geo/LICENSE.txt for district attribution and terms.
+https://www.openstreetmap.org/copyright
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+
+CLOSE-UP PASSENGER VEHICLES
+Base meshes and ambient occlusion maps by tevy. Each source is a version 1
+LOD0 glTF model dedicated to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Family Sedan (sedan and taxi)
+https://tevy.dev/models/family-sedan
+https://tevy.dev/models/family-sedan/v1/lod0.glb
+
+Mid-Size SUV (SUV and patrol)
+https://tevy.dev/models/suv
+https://tevy.dev/models/suv/v1/lod0.glb
+
+Five-Door Hatchback (compact)
+https://tevy.dev/models/hatchback
+https://tevy.dev/models/hatchback/v1/lod0.glb
+
+Earth.exe adaptations include curved body profiles, wheel arches and trim,
+layered lights and grilles, service liveries, regional license plates,
+clearcoat, material remapping and a vertex bake of ambient occlusion.
+The vehicle assemblies are simplified and packed for instanced rendering.
+
+Earth.exe pedestrians
+
+Original source art by Grab3D. The four rigged GLB downloads include
+textures, 24-bone Meshy auto-rigs and walk and run clips. Grab3D describes
+these models as AI-generated and refined in Blender. Both the model pages
+and the Armature extras in each downloaded file identify the license as
+CC0 1.0 Universal. The converter checks that license field on each import.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Man in T-Shirt
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb
+Source SHA-256 FD28741177F5DDA9942AA444B3035D11D07D80F7B70044445ECECB1586D98D5F
+
+Woman in Sweater
+https://grab3d.com/models/characters/woman-in-sweater/
+https://grab3d.com/dl/woman-in-sweater-rigged/woman-in-sweater-rigged.glb
+Source SHA-256 6241E2C7E4CD75AA4F303919B1FE78407BB5D30BAA2F6B874F6FB9054420DC83
+
+Business Woman
+https://grab3d.com/models/characters/business-woman/
+https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb
+Source SHA-256 56B7F7E3917760CB7B86AA8EF4011940431FD8D379264472955F47B45D2CFF0A
+
+Hiker
+https://grab3d.com/models/characters/hiker/
+https://grab3d.com/dl/hiker-rigged/hiker-rigged.glb
+Source SHA-256 1235034C1D7224AEBA9A51FE528BF80A19CD37BA67A8897A4A07D8781B96FBB1
+
+Runtime derivatives
+
+The asset and rendering details here supersede the first procedural figure
+description in crowds.md. The placement, simulation and rescue API still
+apply. Both rendering and rescue queries use the current crater floor.
+
+The four local actor folders in public/crowds each include two mesh
+resolutions, compact skin weights, reprojected colour and tangent-space
+normal maps, a 72 by 69 half-float pose texture and two shoe contact tracks
+for shadows that follow the heel and toe. The motions include
+adjusted shoulder and forearm pivots, sole height correction, two authored
+idle poses and a protective crouch. The colour and depth shaders share the
+same GPU skinning. Wardrobe colours, complexion, stature, build and stride
+vary per resident. The game uses no external model service at runtime.
+
+Desktop can draw up to 100 textured residents, including up to 12 in the
+highest detail at about 14,700 triangles each. The other skin meshes use
+3,500 to 5,900 triangles. Low and mobile draw at most 42 textured residents
+with the smaller meshes, a reduced colour map and soft contact shadows.
+All tiers use the original procedural batches at long range and as a
+fallback during loading or after a failed asset request.
+
+Rebuilding and checking
+
+The checked-in .bin and .webp files work without the offline authoring tools.
+Run node tools/crowds/pack.mjs from the project root to import the sources
+and rebuild them. The converter uses Three, meshoptimizer and sharp,
+plus Python with xatlas, NumPy, SciPy, Numba and OpenCV. Sources and
+intermediates are cached under artifacts/crowds/ref. The --reuse option
+keeps the existing texture reprojections when iterating on animation.
+
+The targeted tests are in tests/crowds/actors.test.ts and crowds.test.ts.
+The optional tools/crowds/wardrobe.ts shows both skin resolutions under
+neutral light using Python, ModernGL, NumPy and Pillow. With the existing
+lab server running, node tools/crowds/check.mjs final and
+node tools/crowds/check.mjs mobile --low capture street views in sequence.
+
+Earth.exe cycling
+
+The road bike, city bike, locks, rack sleeves, accessories, helmet,
+materials and riding motion were authored for this game in TypeScript.
+
+The commuter reuses the project's local man-in-t-shirt.bin mesh and colour
+map. The original character was created by Grab3D. The source model page
+and the Armature metadata of the rigged GLB specify CC0 1.0 Universal.
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb
+https://creativecommons.org/publicdomain/zero/1.0/
+Source SHA-256 FD28741177F5DDA9942AA444B3035D11D07D80F7B70044445ECECB1586D98D5F
+
+The bind pivots were computed from the inverse bind matrices of that
+verified GLB. This module builds its own 64-pose pedalling cycle, fits the
+fingers to the grips and modifies leg weights for deep knee flexion.
+The original conversion is described in credits-crowds.txt.
+
+The routes follow the project's Evanston street data. Map data copyright
+OpenStreetMap contributors, available under the Open Database License.
+https://www.openstreetmap.org/copyright
+
+Debris reuses the shared local diffuse and normal maps under public/materials.
+
+Concrete Debris by Amal Kumar, Poly Haven, CC0 1.0. https://polyhaven.com/a/concrete_debris
+Rubble by Amal Kumar, Poly Haven, CC0 1.0. https://polyhaven.com/a/rubble
+
+The debris meshes, contact mask and local occlusion bake are generated by this project.
+
+Evanston, Illinois
+City of Evanston Open Data, building footprints, type and number of stories
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+© OpenStreetMap contributors. See geo/LICENSE.txt for the database terms.
+The game aligns, simplifies and merges these sources. Roof profiles, home
+designs, gardens, shop signs and furnishings are fictional interpretations.
+Game districts are approximations. They are unsuitable for navigation or
+real emergency planning. No city endorsement is implied.
+
+Street facades and interiors
+
+All six source assets below are from Poly Haven, released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+public/facades/masonry.webp
+Two 2 m wall scans. Diffuse and tangent-space OpenGL normals resized to
+512 x 512, flipped for bottom-up façade coordinates and stacked by
+tools/facades/masonry.mjs. Normal maps and color are decoded separately.
+
+Concrete Wall 004 — Charlotte Baglioni (photography), Dario Barresi (processing)
+https://polyhaven.com/a/concrete_wall_004
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_nor_gl_1k.jpg
+
+Brick Wall 02 — Dimitrios Savva
+https://polyhaven.com/a/brick_wall_02
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_02/brick_wall_02_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_02/brick_wall_02_nor_gl_1k.jpg
+
+public/facades/rooms.webp
+Four interior panoramas by Greg Zaal. The 1K HDR originals are exposed
+independently, tone mapped and reduced to 512 x 256 each by
+tools/facades/rooms.mjs. The renderer projects them onto window-local rooms.
+
+Hotel Room
+https://polyhaven.com/a/hotel_room
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/hotel_room_1k.hdr
+
+Kiara Interior
+https://polyhaven.com/a/kiara_interior
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kiara_interior_1k.hdr
+
+Reading Room
+https://polyhaven.com/a/reading_room
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/reading_room_1k.hdr
+
+Poly Haven Studio
+https://polyhaven.com/a/poly_haven_studio
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/poly_haven_studio_1k.hdr
+
+Reference only, no image data distributed
+Cast-Iron 451 Broome Street from Greene Street
+https://commons.wikimedia.org/wiki/File:Cast-Iron_451-Broome-Street_from_Greene_Street.jpg
+
+The existing panel, roof and debris atlases live in public/materials.
+No external requests are made by this subsystem at runtime.
+
+TREE CANOPIES AND THE LAKEFRONT TRAIL
+Models and material scans from Poly Haven, released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+The game adapts the source geometry, textures and leaf silhouettes for real-time WebGL.
+The trail and woodland are fictional landscaping on a mapped park site.
+
+Vegetation, timber and stones
+Jacaranda Tree by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/jacaranda_tree
+Tree Small 02 by Rico Cilliers. https://polyhaven.com/a/tree_small_02
+Island Tree 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/island_tree_01
+Island Tree 02 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/island_tree_02
+Grass Medium 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/grass_medium_01
+Grass Medium 02 by Rico Cilliers. https://polyhaven.com/a/grass_medium_02
+Dandelion 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/dandelion_01
+Fern 02 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/fern_02
+Flower Gazania by James Ray Cock, Jenelle van Heerden. https://polyhaven.com/a/flower_gazania
+Rock Moss Set 01 by Kless Gyzen. https://polyhaven.com/a/rock_moss_set_01
+Rock Moss Set 02 by Kless Gyzen. https://polyhaven.com/a/rock_moss_set_02
+Moss 01 by Rob Tuytel. https://polyhaven.com/a/moss_01
+Tree Stump 02 by Rob Tuytel. https://polyhaven.com/a/tree_stump_02
+Dead Tree Trunk by Rob Tuytel. https://polyhaven.com/a/dead_tree_trunk
+Shrub 04 by Rico Cilliers. https://polyhaven.com/a/shrub_04
+Pine Roots by Rob Tuytel. https://polyhaven.com/a/pine_roots
+Shrub 03 by Rico Cilliers. https://polyhaven.com/a/shrub_03
+Nettle Plant by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/nettle_plant
+Flower Ursinia by Jenelle van Heerden, Rico Cilliers. https://polyhaven.com/a/flower_ursinia
+Shrub 02 by Rico Cilliers. https://polyhaven.com/a/shrub_02
+
+Ground and bark
+Forest Ground 04 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/forest_ground_04
+Leafy Grass by Charlotte Baglioni. https://polyhaven.com/a/leafy_grass
+Forest Leaves 03 by Rob Tuytel, Dimitrios Savva. https://polyhaven.com/a/forest_leaves_03
+Sparse Grass by Amal Kumar. https://polyhaven.com/a/sparse_grass
+Bark Brown 02 by Rob Tuytel. https://polyhaven.com/a/bark_brown_02
+Jolcham Oak Bark 01 by Charlotte Baglioni. https://polyhaven.com/a/jolcham_oak_bark_01
+Tree Bark 03 by Rob Tuytel. https://polyhaven.com/a/tree_bark_03
+Mossy Rock by Rob Tuytel. https://polyhaven.com/a/mossy_rock
+
+Private gardens of Evanston
+
+Powered by Poly Haven
+https://polyhaven.com/license
+The original image assets below are released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Wood Chip Path by Dimitrios Savva
+https://polyhaven.com/a/wood_chip_path
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_chip_path/wood_chip_path_diff_1k.jpg
+A cropped, scaled and sharpened region of the diffuse scan covers the planted beds.
+
+Sandstone Blocks 05 by Rob Tuytel
+https://polyhaven.com/a/sandstone_blocks_05
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_diff_1k.jpg
+One split-face stone was isolated for the masonry edging and small pebbles.
+
+The leaf and flower source cutouts in public/botany/beds.webp also appear
+in the garden atlas. See docs/credits-botany.txt for raw file URLs.
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+Periwinkle Plant by Amal Kumar
+https://polyhaven.com/a/periwinkle_plant
+Grass Medium 01 by Rob Tuytel and Rico Cilliers
+https://polyhaven.com/a/grass_medium_01
+
+The garden atlas reuses the shrub sprays and grass seed heads. It also
+includes new variegated leaves, climbing foliage, lily petals and clusters
+of small flowers synthesized using these cutouts and procedural detail.
+The plant, trellis and masonry meshes are original geometry generated in
+the project. Plant selection and positions are illustrative.
+
+Use tsx tools/gardens/atlas.ts to regenerate public/gardens/cultivars.webp.
+Then run tsx tools/gardens/shoots.ts to rebuild the runtime texture at
+src/systems/gardens/shoots.webp and tangent detail at
+src/systems/gardens/relief.webp. The first run caches the woodland scans
+under artifacts/foliageD/gardens/scans. Later runs can work offline.
+
+The four shrub families use newly generated individual twigs, branch
+sprays, and plan and elevation views. Deciduous foliage reuses the leaf
+masks and veins from Shrub 01 and Periwinkle Plant listed above. Needle
+shapes, woody stems, crown profiles and all arrangements are procedural.
+The additional low ground cover and the associated geometry are original.
+
+Fern 02 by Rico Cilliers (modeling) and Rob Tuytel (scanning)
+https://polyhaven.com/a/fern_02
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+The source maps used by tools/gardens/woodland.ts are CC0 1.0.
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_alpha_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_nor_gl_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_arm_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_diff_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_alpha_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_nor_gl_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_arm_2k.jpg
+The tool crops three fronds, two leaves and a wood strip, adjusts
+color, applies occlusion and combines the normal and roughness maps.
+The curved rosettes, branching saplings and foliage color variation
+are generated here. The source 3D models are not redistributed.
+
+STREETS, PAVING AND QUAYS
+
+Poly Haven scan assets, CC0 1.0
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Worn Asphalt by Amal Kumar
+https://polyhaven.com/a/worn_asphalt
+Diffuse and OpenGL normals in materials/worn_asphalt-*.webp, roughness in ground/wear.jpg.
+
+Brushed Concrete by Dimitrios Savva (photography) and Dario Barresi (processing)
+https://polyhaven.com/a/brushed_concrete
+Concrete Floor by eye-candy.xyz
+https://polyhaven.com/a/concrete_floor
+Grass Ground by Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+Concrete Pavement 02 by Charlotte Baglioni
+https://polyhaven.com/a/concrete_pavement_02
+Granite Wall by Dimitrios Savva
+https://polyhaven.com/a/granite_wall
+Colour-corrected, blended and packed diffuse, OpenGL normal and roughness data in
+ground/mineral.jpg and ground/slopes.jpg.
+
+Aerial Asphalt 01 by Rob Tuytel
+https://polyhaven.com/a/aerial_asphalt_01
+Worn Concrete Floor by Dimitrios Savva
+https://polyhaven.com/a/worn_concrete_floor
+Diffuse-derived wear and abrasion masks in ground/wear.jpg.
+
+The scan preparation script is tools/ground/scans.mjs. Only the downloadable texture
+data was used. The other ground maps are original procedural fields generated by
+tools/ground/materials.ts. The geometry follows the district's credited map data.
+
+Current street-level pass
+
+The three additional JPEGs total 1,374,480 bytes. Mobile and low graphics skip
+the slope atlas, building lookup, raised hardware and short turf geometry. The
+street shader still paints the ironwork. On high graphics, a single local batch
+adds the grate bars, cover rims, coping and uneven curb stones. A second draw
+adds short grass inside the clipped park triangles within walking distance.
+
+Puddles use the sky and a 144 m window of nearby building footprints, style
+and standing height. Windows are approximations. Vehicles and moving debris
+are absent from this lookup. At low settings puddles use sky colour alone.
+Short turf, the road details and the subgrade use the existing impact cuts.
+The reference walkthrough informed the visual evaluation only.
+
+Evanston residential finishes
+
+The source textures and HDR panoramas are Poly Haven assets, released
+under the CC0 1.0 Universal public domain dedication. Attribution is
+optional. These assets may be modified and redistributed, including
+commercially. The original contributors are credited below.
+
+Poly Haven license   https://polyhaven.com/license
+CC0 1.0 Universal    https://creativecommons.org/publicdomain/zero/1.0/
+Texture metadata     https://api.polyhaven.com/assets?t=textures
+Panorama metadata    https://api.polyhaven.com/assets?t=hdris
+
+The game ships derived WebP sheets only. The offline bake uses diffuse,
+OpenGL normal, ambient occlusion and roughness data from the 1K JPEG
+textures and exposure-adjusted 1K HDR panoramas. The roofing tabs,
+shake courses, clay and mortar masks, foundation staining, weather and
+procedural shaders are original work for this scene. No image or video
+from the visual brief is embedded.
+
+FINISHES AND RELIEF
+public/homeshader/finishes.webp and public/homeshader/relief.webp
+The pine contributes to both the timber and cedar-shake layers.
+Clean Asphalt supplies the mineral grain in the shingle layer.
+
+Coated Pine — Charlotte Baglioni (Scanning), Rico Cilliers (Processing)
+https://polyhaven.com/a/coated_pine
+
+Weathered Plank Siding — Dimitrios Savva (All)
+https://polyhaven.com/a/weathered_plank_siding
+
+Red Brick 03 — Rob Tuytel (All)
+https://polyhaven.com/a/red_brick_03
+
+Stone Brick Wall 001 — Dimitrios Savva (Photography), Rico Cilliers (Processing)
+https://polyhaven.com/a/stone_brick_wall_001
+
+White Stucco 02 — Dimitrios Savva (All)
+https://polyhaven.com/a/white_stucco_02
+
+Concrete Wall 004 — Dario Barresi (Processing), Charlotte Baglioni (Photography)
+https://polyhaven.com/a/concrete_wall_004
+
+Clean Asphalt — Dimitrios Savva (All)
+https://polyhaven.com/a/clean_asphalt
+
+White Planks Clean — Rob Tuytel (All)
+https://polyhaven.com/a/white_planks_clean
+
+Concrete Debris — Amal Kumar
+https://polyhaven.com/a/concrete_debris
+The final relief layer isolates dust and terracotta chips from the
+project's local concrete_debris-diff.webp. The two preceding layers
+contain original procedural masks for broad fading, narrow runoff trails
+and variation in the clay or mineral granules.
+
+Rubble — Amal Kumar
+https://polyhaven.com/a/rubble
+The broken finish also samples the shared rubble-diff.webp and
+rubble-nor.webp at runtime. See docs/credits-debris.txt.
+
+ROOMS AND REFLECTIONS
+public/homeshader/views.webp
+
+Kiara Interior — Greg Zaal (All)
+https://polyhaven.com/a/kiara_interior
+
+Lythwood Lounge — Greg Zaal (All)
+https://polyhaven.com/a/lythwood_lounge
+
+Reading Room — Greg Zaal (All)
+https://polyhaven.com/a/reading_room
+
+Lythwood Room — Greg Zaal (All)
+https://polyhaven.com/a/lythwood_room
+
+Greenwich Park 02 — Andreas Mischok (All)
+https://polyhaven.com/a/greenwich_park_02
+
+Suburban Garden — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/suburban_garden
+
+Rebuild source URL patterns used in tools/homeshader/bake.mjs
+Use the identifier after /a/ in each asset link.
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{id}/{id}_{map}_1k.jpg
+The three map suffixes are diff, nor_gl and arm.
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/{id}_1k.hdr
+
+OTHER SCANS AND PANORAMAS REVIEWED
+These CC0 candidates are excluded from the shipped textures.
+
+Bitumen — Rob Tuytel (All)
+https://polyhaven.com/a/bitumen
+
+Brick Wall 02 — Dimitrios Savva (All)
+https://polyhaven.com/a/brick_wall_02
+
+Brown Planks 07 — Rob Tuytel (All)
+https://polyhaven.com/a/brown_planks_07
+
+Exterior Wall Cladding 02 — Charlotte Baglioni (All)
+https://polyhaven.com/a/exterior_wall_cladding_02
+
+Red Bricks 04 — Rob Tuytel (All)
+https://polyhaven.com/a/red_bricks_04
+
+Stacked Stone Wall — Dimitrios Savva (All)
+https://polyhaven.com/a/stacked_stone_wall
+
+Stone Wall 02 — Dario Barresi (Processing), Charlotte Baglioni (Photography)
+https://polyhaven.com/a/stone_wall_02
+
+Stone Wall 03 — eye-candy.xyz (All)
+https://polyhaven.com/a/stone_wall_03
+
+White Plaster Rough 02 — Rob Tuytel (All)
+https://polyhaven.com/a/white_plaster_rough_02
+
+Cayley Interior — Greg Zaal (All)
+https://polyhaven.com/a/cayley_interior
+
+Garden Nook — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/garden_nook
+
+J&E Gray Park — Greg Zaal (All)
+https://polyhaven.com/a/je_gray_park
+
+Park Parking — Andreas Mischok (All)
+https://polyhaven.com/a/park_parking
+
+Residential Garden — Greg Zaal (All), Rico Cilliers (Backplates)
+https://polyhaven.com/a/residential_garden
+
+Sunny Rose Garden — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/sunny_rose_garden
+
+Tree Lined Driveway — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/tree_lined_driveway
+
+Wooden Lounge — Greg Zaal (All)
+https://polyhaven.com/a/wooden_lounge
+
+Lake Michigan shoreline materials for Evanston
+
+Poly Haven released all four texture sets under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Sand 03 by Charlotte Baglioni
+https://polyhaven.com/a/sand_03
+2K diffuse and OpenGL normal maps resized to 1536 square and encoded as
+lakeshore/beach.webp and lakeshore/beach-normal.webp.
+
+Coast Sand 01 by Rob Tuytel
+https://polyhaven.com/a/coast_sand_01
+1K diffuse and OpenGL normal maps encoded as lakeshore/shingle.webp and
+lakeshore/shingle-normal.webp.
+
+Rock Face 03 photographed by Dario Barresi and processed by Rico Cilliers
+https://polyhaven.com/a/rock_face_03
+1K diffuse and OpenGL normal maps encoded as lakeshore/stone.webp and
+lakeshore/stone-normal.webp.
+
+Weathered Planks photographed by Dimitrios Savva and processed by Dario Barresi
+https://polyhaven.com/a/weathered_planks
+1K diffuse and OpenGL normal maps encoded as lakeshore/drift.webp and
+lakeshore/drift-normal.webp.
+
+Shoreline and sand outlines use the district's existing map data.
+© OpenStreetMap contributors, ODbL 1.0
+https://www.openstreetmap.org/copyright
+
+Beach furniture, signs, vegetation, shore structures, stones and swash effects
+were created for this game. No imagery from the reference video or the
+district survey photograph is included in these shoreline assets.
+
+Landmark architecture and optical materials
+
+The procedural models, decorative metalwork, glass shaders and signage are
+original work. The second rendering pass incorporates the following image
+sources. This list supersedes the first-pass statement about textures in
+docs/landmarks.md.
+
+public/landmarks/surface.webp
+
+Poly Haven publishes these three source textures under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+R   Granite Tile 04 by Amal Kumar
+    https://polyhaven.com/a/granite_tile_04
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_04/granite_tile_04_diff_1k.jpg
+
+G   Plastered Stone Wall by Rob Tuytel
+    https://polyhaven.com/a/plastered_stone_wall
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_stone_wall/plastered_stone_wall_diff_1k.jpg
+
+B   Green Metal Rust by Rob Tuytel
+    https://polyhaven.com/a/green_metal_rust
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_diff_1k.jpg
+
+tools/landmarks/surface.mjs converts the diffuse maps to 512-pixel grayscale
+fields with matched contrast. It packs the fields into a single local WebP.
+The shaders use the three channels for grain, water staining and oxidation.
+The district facade atlas in public/materials/panels-256.webp and
+public/materials/panels-512.webp is shared with the project. The runtime
+does not contact an external image service.
+
+Reference data
+
+Footprints, positions, street angles and reflected building boundaries use
+the project's district extract. Map data © OpenStreetMap contributors,
+available under the Open Data Commons Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+docs/landmarks.md records the individual map features and dimensional
+references. The following architectural references informed the new detail.
+
+One World Trade Center facade, entrances and podium
+https://www.som.com/projects/one-world-trade-center/
+
+3 World Trade Center lobby, terraces, setbacks and trusses
+https://wtcprod.panynj.gov/en/local/learn-about-wtc/3-world-trade-center.html
+https://rshp.com/projects/office/3-world-trade-center/
+https://worldstainless.org/wp-content/uploads/2025/02/3_World_Trade_Center.pdf
+
+Woolworth Building street elevations and Gothic crown
+https://s-media.nyc.gov/agencies/lpc/lp/1273.pdf
+
+40 Wall Street entrance, setbacks and roof
+https://architecturaltrust.org/wp-content/uploads/2013/06/Report_NR_Wall_Street.pdf
+
+Small details such as door hardware, light placement, rooftop furnishings
+and plant layouts are artistic approximations. Reference photographs and
+architectural documents are not distributed with the game.
+
+EVANSTON LAWNS, PRIVATE WALKS AND COMMERCIAL FORECOURTS
+
+Poly Haven material scans, CC0 1.0
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Leafy Grass by Charlotte Baglioni
+https://polyhaven.com/a/leafy_grass
+Diffuse and OpenGL normals in lawns/bentgrass.webp and lawns/sward.webp.
+
+Grass Ground by Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+Diffuse variation in lawns/sward.webp and lawns/aggregate.webp.
+
+Brushed Concrete by Dimitrios Savva (photography) and Dario Barresi (processing)
+https://polyhaven.com/a/brushed_concrete
+Diffuse and roughness in lawns/aggregate.webp.
+
+US Department of Agriculture, National Agriculture Imagery Program (NAIP)
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+The local Evanston orthophoto supplies the broad canopy, light and moisture
+estimates in lawns/site.webp. This is a derivative of public domain imagery.
+
+Blade geometry and the filament masks in lawns/filaments.webp are original.
+Layout uses the district's credited roads, areas and municipal building data.
+No imagery from the reference video is included.
+
+Lumber and residential debris
+
+Raw Plank Wall by Dimitrios Savva, Poly Haven. CC0 1.0.
+https://polyhaven.com/a/raw_plank_wall
+https://polyhaven.com/license
+
+The local diffuse and OpenGL normal textures are WebP transcodes of the
+original 1K JPEGs. Source files and checksums are listed at
+https://api.polyhaven.com/files/raw_plank_wall
+
+All joinery, shards, contact masks and powder sprites are generated here.
+
+Outer skyline geographic databases
+
+OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors (ODbL 1.0)
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://openfreemap.org/
+https://openmaptiles.org/
+
+The nyc, chicago, sf and evanston skyline files and shoreline data
+contain adapted OpenStreetMap data under Open Database License 1.0.
+The coordinates, simplified footprints, materials, artificial details
+and estimated heights are for a simulation. No survey accuracy is implied.
+
+Sources and method
+
+OpenFreeMap planet vector tiles, release 20261227_080001_pt, building,
+water and transportation layers. Tile hosting terms and tile schema
+https://openfreemap.org/tos/
+https://tiles.openfreemap.org/planet
+https://openmaptiles.org/docs/schema/#building
+https://openmaptiles.org/docs/schema/#water
+https://openmaptiles.org/docs/schema/#transportation
+
+The building extract uses 38 New York, 25 Chicago, 18 San Francisco
+and 35 Evanston tiles at zoom 14. Twelve zoom 12 tiles cover the
+full Evanston terrain, with the zoom 14 shore taking precedence.
+It reuses the playable district's cached files when present. Other tiles
+are fetched sequentially and cached by release. No runtime tile requests
+are made. The snapshot endpoint can age out. Preserve the cache to
+reproduce the snapshot or update the release in extract.mjs and hydro.mjs for
+a fresh extract after checking the provider's current TileJSON.
+
+The project distributes the four adapted databases and their binary
+format notice in public/outskirts. Retain the ODbL credit in the game
+credits and make the data files accessible with the distributed game.
+
+Source properties include geometry, render_height, render_min_height,
+colour and hide_3d. The bake discards the central district, unions
+overlapping buffered fragments, groups neighboring low lots into street
+walls and keeps individual high-rise setbacks. OpenMapTiles' generic
+5-metre buildings are assigned plausible low-rise heights. The footprint
+outline is simplified and courtyards are filled. Some unsupported upper
+tiers extend to a nearby retained podium or to ground. Bay and Manhattan
+Bridge piers are omitted where the bridge system provides trusses.
+
+The Empire State Building's crown is interpreted from OSM setbacks and
+mast heights. Additional thin antenna and leg silhouettes use the mapped
+tower locations. Selected published dimensions for those refinements
+come from the following building records. Mast widths are exaggerated
+slightly to preserve visibility when projected below one pixel.
+Chrysler Building, 318.9 m
+https://www.skyscrapercenter.com/building/id/422
+One Vanderbilt, 427 m
+https://www.skyscrapercenter.com/building/one-vanderbilt-place/15833
+Sutro Tower, 977 ft above its foundation, three legs
+https://www.sutrotower.com/about
+The Sutro hill follows the simulation's approximate terrain. The scene
+does not reproduce the mountain's surveyed absolute elevation.
+
+Evanston, outer tree cover and the New Jersey waterfront
+
+USDA National Agriculture Imagery Program (NAIP) orthophotography.
+The USDA identifies the imagery as public domain.
+https://www.fpacbc.usda.gov/geospatial-services/customer-services
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+
+NAIP imagery was sampled in EPSG:3857 at the district scale. The Evanston
+base covers 16.4 km square at 4096 pixels. A 4.28 km square survey
+strip leaves the playable district clear. The high tier uses 2560 pixels
+per side, with a 1664-pixel derivative on low. Both include the same
+afternoon contact shadows projected from the crown voxels. Those ground
+shadows are static approximations. Leaf lighting follows the scene sun.
+The bake adjusts colour and adds water cutouts, simulated shadows and
+mapped road verges. Lake Michigan continues to the eastern horizon.
+Rooftop and garden pools do not cut through the ground. The separate
+fringe/evanston.bin fallback consists of dry, street-aligned boxes
+fitted to local parcels. It is used if the pitched skyline is unavailable.
+
+Outer house heights, hip and gable roof types and chimney details are
+estimates, using available render heights, parcel sizes and proportions.
+The 9,707 pitched roofs use real footprint orientations. Atmospheric
+haze, lit rooms, glass reflections and directional occlusion are generated
+locally. Green contrast, local variation and brightness in each city's
+NAIP survey guide approximate background tree placement. A deterministic
+Poisson disk pass favours textured clusters near the playable district
+and tapers density into the distance. The bake excludes building solids
+and the terrain water mask, adding vector checks for Evanston street
+pavement and for the Evanston and New Jersey waterfronts. Individual
+trees, heights, species and branches are estimates. San Francisco trunk
+elevations use the triangles of the simulation's sloping terrain.
+
+Foliage art and scans
+
+The artwork uses CC0 scans from the central canopy source cache.
+Leaf Set 016 and Leaf Set 027, Lennart Demes, ambientCG
+https://ambientcg.com/view?id=LeafSet016
+https://ambientcg.com/view?id=LeafSet027
+https://docs.ambientcg.com/license/
+Bark Willow 02, Charlotte Baglioni, Poly Haven
+https://polyhaven.com/a/bark_willow_02
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+An additional 4096-pixel NAIP observation across 2.22 km of Evanston
+provides the eight canopy patches. The bake selects irregular areas
+of leafy cover with high local contrast. Their brightness and green
+variation influence the size and shade of individual branches. The
+offline renderer grows forked limbs and places 21,151 to 31,272 scanned
+leaf impressions per model using opacity, colour and normal samples.
+Bark tone and relief use the willow scan. An intermediate voxel grid
+estimates occlusion. Neither leaves nor trunks are surveyed 3D models.
+
+The resulting 2560 by 1280 canopy.webp stores 25 views of each of eight
+crowns, rasterized with 3 by 3 subpixel samples. Red and green store the
+projected normal, blue records brightness and alpha records coverage.
+The renderer continuously blends three directions on a hemisphere and
+reprojects them onto a curved crown. Thin tapered stems connect the
+volume to the ground. For nearby trees sprays.webp and tips.ts add
+individual leaf clusters at the three-dimensional ends of the modeled
+branches. A spatial index limits this pass to nearby 128-metre cells
+inside the view. The separate temporary wood.bin file stays
+in the offline cache. No external data requests are needed at runtime.
+
+In New Jersey, the same imagery guides quay colours and canopy placement.
+Zoom 14 water polygons define raised shore edges, retaining walls and
+piers. Narrow waterfront sheds have added support aprons. These changes
+do not modify the playable Manhattan district or its aerial image.
+No reference video, proprietary game artwork or audio is included.
+
+Reproduction from project root
+
+The project dependencies include @mapbox/vector-tile, pbf, sharp and
+@napi-rs/canvas.
+Baking used Python 3.11 with Shapely 2.1.2, NumPy 2.4.6 and Pillow 12.2.0.
+
+node tools/outskirts/extract.mjs
+python tools/outskirts/bake.py
+node tools/outskirts/extract.mjs evanston
+node tools/outskirts/hydro.mjs
+python tools/outskirts/evanston.py
+node tools/outskirts/terrain.mjs --jersey
+node tools/outskirts/surveys.mjs
+python tools/outskirts/coast.py
+node --import tsx --input-type=module -e "import {prepare} from './tools/canopy/sources.ts'; await prepare()"
+node tools/outskirts/canopy.mjs
+node tools/outskirts/near-ground.mjs
+python tools/outskirts/unpack.py
+python tests/outskirts/validate.py
+node --import tsx --test tests/outskirts/skyline.test.ts
+
+For Evanston alone, begin at extract.mjs evanston, pass evanston to
+hydro.mjs, surveys.mjs and coast.py, and omit --jersey. Tile extraction,
+hydrography and aerial samples use the network only for an uncached
+source. The shared scan preparation command reuses the assets listed
+in docs/credits-canopy.txt. The three other cities use the existing
+public/fringe ground masks. The optional unpack command writes editable
+JSON under artifacts/outskirts.
+The binary format is documented in public/outskirts/LICENSE.txt.
+
+Current snapshot
+City      Volumes  Rooftop details   High tris  Low tris   File bytes
+NYC        19,880            3,570     260,963   104,000      708,351
+Chicago     9,922            1,952     125,896   103,999      340,249
+SF         11,939            2,412     149,462   103,994      403,819
+Evanston   13,201              436     202,782    78,998      430,712
+
+Volume counts include setbacks and mechanical equipment as separate
+solids. Triangle counts are upper bounds before per-sector culling
+and exclude shoreline and foliage. Each crown uses four triangles,
+including its stem. Additional nearby shoots use a single point batch.
+
+City       Bank tris   High crowns   Low crowns
+NYC            3,275         8,400        3,360
+Chicago            0        11,200        4,480
+SF                 0         9,400        3,760
+Evanston       6,767        24,000        9,600
+
+The outer skyline is static scenery. These solids have no collision,
+destruction targets, street entrances or independent simulation state.
+
+EARTH.EXE rooftop finishes
+
+The offline baker in tools/roofs/finishes.mjs uses the following 1K diffuse textures from Poly Haven. The resulting coatings and packed relief/roughness textures ship locally in public/roofs. The baker samples, tints and combines the maps with original panels, hardware, wear, grilles and seams.
+
+Wood Planks Grey by Rob Tuytel
+https://polyhaven.com/a/wood_planks_grey
+Rusty Painted Metal by Amal Kumar
+https://polyhaven.com/a/rusty_painted_metal
+Corrugated Iron by Dimitrios Savva and Jenelle van Heerden
+https://polyhaven.com/a/corrugated_iron
+Red Bricks 04 by Rob Tuytel
+https://polyhaven.com/a/red_bricks_04
+
+All four are released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+EARTH.EXE  /  Shops  /  Image sources and packing
+
+The three local WebP atlases in public/shops are the only shipped image assets for shops.
+All shop names, decals, address plates and graphic marks are original canvas drawings.
+They represent fictional businesses. System font families supply the typography.
+
+public/shops/finish.webp  (2048 x 1024)
+
+The source HDRI and PBR texture maps below are from Poly Haven under CC0 1.0.
+License  https://polyhaven.com/license
+Deed     https://creativecommons.org/publicdomain/zero/1.0/
+
+Modern Evening Street
+Grzegorz Wronkowski
+https://polyhaven.com/a/modern_evening_street
+modern_evening_street.hdr
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/modern_evening_street_2k.hdr
+The packer selects the horizon band, then exposure-compresses radiance for glass reflections.
+
+Brick Wall 001
+Dimitrios Savva (photography), Rob Tuytel (processing)
+https://polyhaven.com/a/brick_wall_001
+brick_wall_001.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg
+brick_wall_001-normal.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_nor_gl_1k.jpg
+
+Grey Plaster 03
+Rob Tuytel
+https://polyhaven.com/a/grey_plaster_03
+grey_plaster_03.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster_03/grey_plaster_03_diff_1k.jpg
+grey_plaster_03-normal.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster_03/grey_plaster_03_nor_gl_1k.jpg
+Each material contributes one diffuse image and one OpenGL normal map, resized to 512 x 512.
+
+public/shops/rooms.webp  (2496 x 1248)
+
+Sixteen original fictional shop interiors created with the built-in OpenAI ImageGen tool.
+Two square source sheets, both generated from text only. Each sheet has two columns and
+four rows. The packer resizes each to 1248 x 1248 and puts sheet A to the left of sheet B.
+
+public/shops/goods.webp  (2048 x 512)
+
+Eight original displays from a transparent source sheet made with the built-in OpenAI
+ImageGen tool. The packer extracts each group from the transparent grid, scales it and
+adds clear gutters. At runtime the shop atlas adds its own dollar price cards.
+
+For offline repacking, put the five Poly Haven source files in artifacts/shops/source/
+under the local filenames immediately above each URL. From the project root run
+
+node tools/shops/pack.mjs path/to/sheet-A.png path/to/sheet-B.png path/to/sheet-C.png
+
+Original generated files (local session copies only)
+A   exec-0c32be20-155c-4e8f-b359-1d08a1f1b2d3.png
+B   exec-e1d7426f-d1d5-42d7-8d64-78cd9e60e443.png
+C   exec-0aa46279-9dd9-456c-9474-6a4634ace850.png
+
+ImageGen prompt A
+
+One production game asset, a single square 1:1 photoreal photographic texture atlas, ideally 2048 by 2048. A precise contact sheet of EIGHT unbranded retail shop INTERIOR photographs in an absolutely straight grid TWO equal columns by FOUR equal rows, all 8 images have exact 2:1 wide panoramic landscape aspect ratio. Split canvas exactly halfway down the middle and at 25, 50 and 75 percent of canvas height. NO borders, no padding, no spaces, no rounded corners, no labels. Each cell fills edge to edge, no exterior at all. The interiors for contemporary Manhattan commercial ground floors are photographed from the threshold at human eye level looking straight, square-on into the room, in front of the counter. Real urban architecture magazine photos, finely resolved, physical micro-detail and material imperfection, believable warm practical lighting, good contrast, pockets of cool shadows, subtle grain. Fairly level straight verticals, front and rear parallel, compressed 35mm perspective centered around middle, interior walls continue past image on left and right. Show interior from floor to ceiling, ceiling at very top 10%, shadowed floor strip at bottom 10%, rooms about 6 meters wide. Each commercial space tells a little story of ordinary daily use, anchors of detail in the middle ground, deep shelving at back, no people. Each photo is quite different. 
+Top row LEFT independent urban grocer, bustling density of beautiful fresh produce under small track lights arranged in low slanted rustic wooden crates of red tomatoes leafy greens lemons melons and baskets of apples in middle ground, tall shelves at the back, realistic variety and small paper labels. Top row RIGHT warm Scandinavian artisan bakery, brass and glass pastry case overflowing with detailed golden croissants, island counter with espresso machine, artisan breads in wicker baskets on oak shelves at the back, soft amber pendant bulbs, chalk slates. 
+Second row LEFT intimate New York restaurant in an old brick building, dark ruby leather booths, little set tables and bentwood chairs, pools of light from elegant opal pendant lamps, bar and bottles behind, framed old photos on side walls. Second row RIGHT bright cool-toned modern bank branch lobby with architect-designed pale limestone counters, front of a few self-service ATMs inset in a navy slatted wall, deep glass partitions to offices, indoor fiddle leaf tree to one side, reflective travertine floor.
+Third row LEFT richly detailed independent secondhand bookseller, floor-to-ceiling shelving and aisle of real colorful books, table piles of books, teal reading lamps, small reading nook, old walnut shelving and oriental runner. Third row RIGHT tall elegant art deco Manhattan apartment reception lobby, deep bronze elevator doors at rear, veined marble walls, bronze and frosted glass sconces, small dark wood concierge desk to right, dark polished patterned floor and restrained indoor plants. 
+Fourth row LEFT contemporary florist packed with lush highly photoreal green foliage, big cut flower bouquets in pinks, peach, white and yellow in zinc buckets at various heights, tall potted palms, old painted shelves, soft natural light. Fourth row RIGHT authentic New York corner delicatessen with white subway wall tiles, refrigerated cold cut display counter, metal slicer, salamis hanging, drinks fridge and shelves packed full of colorful jars and unbranded goods, fluorescent strip lights. 
+Absolute realism like real DSLR photographs. No CGI, no illustration, no logos, no legible text, no signage, no storefront, no windows or mullions in front, no glass reflections obscuring the entrance, no exterior or street or people. Do not crop the bottom row off. Each photograph a full wide rectangle.
+
+ImageGen prompt B
+
+A single SQUARE 1:1 production texture sheet of 8 highly realistic architectural interior photographs. Divide the square precisely into TWO equal columns and FOUR equal rows. Edges at 25%, 50%, 75% vertically, split exactly down middle horizontally. Eight wide rectangular 2:1 format crisp commercial retail interior photos directly touching each other. No borders, separators, margins or captions. Every cell is an immersive photograph from just inside the shop entrance, looking straight ahead as if standing on the threshold at 1.6m eye height facing back wall. Straight level perfectly parallel upright walls. Wide storefronts, show from ceiling at top to strip of floor at bottom with perspective vanishing near center. Rooms lit by warm practical lights with specular highlights, textured materials and real equipment. Natural rich photographic colors, fine detail, pleasantly lived-in. A sense of a deep business extending back into the building, furniture in foreground at both sides, light tails off in the distance. No windows, doors or frames between viewer and interiors. No text, letters, symbols, logos, people, exterior pavement, exterior shots, collage overlaps, watermarks or graphics. Make the 8 interiors different contemporary Manhattan establishments:
+Row one left organic specialty food store aisle with dark wood sloped shelves of fresh apples and fruit on right, left wall coolers of greens, rows of colorful unbranded food packaging, little hand baskets. Row one right trendy warm Brooklyn cafe with forest green wall tiles, white espresso machine with stacks of cups to left, warm copper pendant lighting, pastry display, small bistro tables with bentwood chairs, large trailing plants and shelf of coffee bags behind counter.
+Row two left busy but empty elegant Italian neighborhood trattoria, sunny warm harvest plaster, white linen tablecloths and stemmed glasses, olive oil bottles, terracotta floor, classic posters of Italian countryside, wicker pendants. Row two right a high-end marble bank lobby in a historic Manhattan building, inlaid green marble wall veneer, bank teller counter and row of black and bronze ATMs, plush blue seating, framed abstract art.
+Row three left front tables of books laid out in a beautiful sunlit contemporary bookstore, rows of real colorful unbranded books, powder-coated white shelving, large hanging white globe lanterns. Row three right a modern upmarket tall office tower lobby, sculpted oak slat ceiling with sophisticated linear recessed lighting, elegant black granite wall, steel elevator doors center rear, tall planters, reception desk and modern seating on one side.
+Row four left densely packed chic boutique plant store filled with a huge variety of fine fern foliage, white and lavender flowers and vines trailing off overhead racks, terra cotta pots of green plants and brown paper wrapped bouquets. Row four right an authentic Italian-American sandwich deli counter with striped red and white trimming, rolls overflowing in baskets, meat display case with cheeses and prepared foods, a fridge with drinks and rows of shelves with pantry goods behind. Fill the ENTIRE sheet keeping exact 2 columns x 4 rows of photographs. No stylization, NO illustration, no CGI.
+
+ImageGen prompt C
+
+Create a single square transparent 1:1 photographic game texture sheet, exactly 2 columns x 4 rows of 8 distinct isolated unbranded shop window displays, arranged on transparent alpha. The sheet is square and divided into eight equal very wide cells with aspect ratio 2:1. Each of the eight groups fits entirely within a cell with a slim transparent margin around all four edges for cutting, invisible divisions at x 50 percent and y 25, 50 and 75 percent. NO dividing lines. Every item isolated, entirely contained, full group visible down to straight bottom. No overlaps between cells. Same retail catalog photography viewpoint, human eye-level looking horizontally directly at the front of each display. Warm soft directional sidelight with rich natural colors, perfect realistic physical detail, tiny paper labels, glass specular highlights, fine materials like real DSLR product photos. No visible logos, no people, no large text or signage. Each set of objects is the small display in one commercial shopfront. Each cluster fills most of its own 2:1 horizontal cell. NO interiors, rooms or backgrounds, NO frames or windows, NO walls, NO floor. Exact contents:
+Top row, left: two weathered shallow slatted wooden crates overflowing with very realistic bright oranges with leaves and red apples, little handwritten price cards stuck in. Top row, right: woven bakery bread basket full of assorted artisan loaves and baguettes on left, taller glass dome covering croissants with golden brown flaky pastry beside it on the right, on an oak tray.
+Second row, left: Italian restaurant front windowsill with a cluster of two tall dark wine bottles, a small clear vase of airy fresh olive twigs, a little amber glowing votive and two gleaming wineglasses together on narrow wood plank. Second row, right: lush dark green leaves of a bird's nest fern and broad fresh tropical foliage spilling out of a low, wide dark rectangular polished black planter pot.
+Third row, left: a disorderly group of tall and short stacks of real hardcover books with colorful vintage dust jackets, several upright books standing together and a small brass bookend on a wood board. Third row, right: narrow decorative brushed brass rectangular planter holding a row of sculptural white orchids with dark green leaves, upscale Manhattan building lobby decoration.
+Bottom row, left: fresh cut flowers in three short galvanized zinc buckets standing close in a row with clustered pale cream roses, coral tulips, pink peonies and greenery spilling out. Bottom row, right: small wooden retail merchandise display shelf holding an assortment of neatly lined up olive oil bottles, tins of tomatoes, colorful Italian pasta boxes, jars of pickles and condiments with tiny shelf price labels. Real artisanal Italian deli merchandise in two levels. Keep the bottom row wholly visible including the bottom edge, nothing cropped.
+Photorealistic texture, no cartoon, no CGI, no fake checkerboard. 8 separate isolated clusters, transparent background between and around them.
+
+Sky photographs from Poly Haven, released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Evanston summer daylight
+Rustig Koppie (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/rustig_koppie_puresky
+Sunflowers (Pure Sky) by Sergej Majboroda, sky edits by Jarod Guest. https://polyhaven.com/a/sunflowers_puresky
+
+City daylight
+Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Kloofendal 38d Partly Cloudy (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+
+Shared dusk and storm
+Qwantani Sunset (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/qwantani_sunset_puresky
+Approaching Storm by Greg Zaal. https://polyhaven.com/a/approaching_storm
+
+The game uses modified upper hemispheres with exposure, colour, cloud compositing and projection adjustments. The derived sky panoramas are also CC0 1.0.
+
+EVANSTON CHURCHES
+
+The six exteriors, ornamental ironwork, bell, tracery and stained-glass designs
+are original interpretations for this project. No church photograph, third-party
+building model, logo or video frame is used as an in-game asset.
+
+Public-domain texture inputs
+The masonry texture combines contrast-normalized diffuse and tangent-space
+normal data from the following four Poly Haven scans. Cropped, reduced,
+repacked and converted to WebP for this project. All four are CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Rustic Stone Wall 02 — Amal Kumar
+https://polyhaven.com/a/rustic_stone_wall_02
+
+Red Bricks 04 — Rob Tuytel
+https://polyhaven.com/a/red_bricks_04
+
+Roof Slates 03 — Rob Tuytel
+https://polyhaven.com/a/roof_slates_03
+
+Stone Wall 02 — Charlotte Baglioni (photography), Dario Barresi (processing)
+https://polyhaven.com/a/stone_wall_02
+
+Locations, names, nearby roads and outlines
+© OpenStreetMap contributors. The district extract is made available under
+the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Architectural and address references
+The following were consulted for factual context only. The modeled heights,
+facade details, window patterns, grounds and signage are artistic estimates.
+
+Granacki Historic Consultants, Architectural Resources in the Evanston
+Lakeshore Historic District, City of Evanston, 2012
+https://cityofevanston.org/Documents/Departments/Community%20Development/Planning%20and%20Zoning/Historic%20Preservation/Historic%20Districts/Lakeshore%20Historic%20District%20Resource%20Inventory.pdf?t=202601161453250#page=44
+
+Landmarks Illinois, St. Luke's Episcopal Church, Battle Cloister
+https://www.landmarks.org/monument_type/st-lukes-episcopal-church-battle-cloister/
+
+St. Luke's Episcopal Church
+https://www.stlukesevanston.org/visit
+
+Hemenway United Methodist Church
+https://hemenwayumc.com/about
+
+St. John XXIII Parish, St. Nicholas site
+https://www.stjohn23evanston.org/contact--directions.html
+
+First Congregational Church of Evanston
+https://www.firstchurchevanston.org/
+
+Edgar Miller Legacy, First Presbyterian Church of Evanston
+https://www.edgarmiller.org/first-presbyterian-church-of-evanston
+
+EARTH.EXE storm effects
+
+All storm geometry, noise, shaders and animation are generated locally.
+The storm renderer ships no photographs, textures or other external assets.
+
+Visual references consulted for the shape of the condensation funnel,
+its attachment to the cloud base and lightning channel structure
+
+NOAA National Severe Storms Laboratory, Severe Weather 101, Tornadoes
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/img/funnel-800.jpg
+
+El Reno / Union City supercell, Brian and Steve Koch, via NOAA NSSL
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/img/ElRenoUnionCity_supercell_annotated.jpg
+
+NOAA National Severe Storms Laboratory, Severe Weather 101, Lightning
+https://www.nssl.noaa.gov/education/svrwx101/lightning/
+https://www.nssl.noaa.gov/education/svrwx101/lightning/img/wikicommons_Atlanta_Lightning_Strike_edit1.jpg
+
+EARTH.EXE — street lighting
+
+This module adds original procedural lighting. It ships no photographs,
+downloaded textures, extra maps, models, sound files or fonts. The road
+aggregate is a repeatable 256 × 256 noise field generated at runtime.
+
+Visual reference only
+
+Julian Lupyan, “View East on 44th Street at Night, 2025”, CC0 1.0.
+https://commons.wikimedia.org/wiki/File:View_East_on_44th_Street_at_Night,_2025.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The photograph informed the relative warmth, length and breakup of wet
+reflections in a street canyon. The game contains no copies or crops of it.
+
+Project data and artwork
+
+Lamp and signal sites come from the street layout generated for this city.
+The project maps adapt data © OpenStreetMap contributors, ODbL 1.0.
+See public/geo/LICENSE.txt and docs/geo.md for the sources and terms.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The streets, shops, traffic and crowds systems supply the existing scene
+geometry. This pass reads their live transforms and attributes. Original
+asset licenses and credits remain with the systems that supply those assets.
+
+Implementation notes
+
+The layout contains simulated fixture positions along the mapped streets.
+Colour temperature and retrofit patterns are artistic estimates. Pools,
+wet-surface highlights and light scattering use depth-tested instancing.
+The traffic system supplies the vehicle beams. This pass adds their reflected
+light and respects headlight damage, braking and emergency flashes.
+
+The lamp circuit uses the same accumulated damage and removal rule as the
+posts. The renderer can reuse a placement array on the streets group's
+userData.sites. Otherwise it rebuilds the same deterministic layout once
+when the district loads. The simulation clock drives all signal phases.
+
+At night, the aerial view uses two draws. Street level adds up to three
+draws for shop spill, atmospheric light and reflections. High quality also
+relights close tree, vehicle and pedestrian batches. This pass reuses the
+source vertex deformation and accepts fragments only at matching depth.
+The low and mobile tiers omit it. There are no new Three.js lights or
+shadow maps. Building footprint tests approximate reflected visibility.
+
+Focused checks
+
+node_modules/.bin/tsx --test tests/streetlight/system.test.ts
+
+Checks cover physical lamp placement, hit accumulation, reset, signal
+timing during pause, current storefront indices, occlusion, vehicle wear,
+bounded phone batches and ownership of shared geometry on disposal.
+
+Street trees and fittings
+
+The following four source assets were published by Poly Haven under CC0 1.0
+Universal. The asset pages give the source authors and the Poly Haven license
+page covers the assets. The game ships only derived WebP texture sheets.
+
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_alpha_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_nor_gl_1k.jpg
+
+Shrub 04 by Rico Cilliers
+https://polyhaven.com/a/shrub_04
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_alpha_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_nor_gl_1k.jpg
+
+Bark Platanus by Dimitrios Savva
+https://polyhaven.com/a/bark_platanus
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_ao_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_nor_gl_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_disp_1k.jpg
+
+Jolcham Oak Bark 01 by Charlotte Baglioni
+https://polyhaven.com/a/jolcham_oak_bark_01
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_ao_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_disp_1k.jpg
+
+tools/streets/atlas.ts isolates scanned blades by their midribs, reprojects
+them into palmate or pointed silhouettes and lays them on procedural twigs.
+public/streets/plane.webp contains colour and coverage at five scales.
+public/streets/veins.webp combines the reoriented scanned normals with
+individual blade tilts in RG and a simulated exposure term in B.
+
+public/streets/bark.webp uses both bark colour scans, ambient occlusion
+and local height contrast. The RG channels in public/streets/relief.webp
+contain the OpenGL normal components, with the separately normalized
+height of each bark surface in B.
+
+All geometry, material code and printed street artwork are original to this
+project. Geographic names and placements follow the shared district data
+and its map attribution. No assets were extracted from the reference video.
+
+Traffic
+
+Urban Street 01 by Andreas Mischok, published by Poly Haven
+https://polyhaven.com/a/urban_street_01
+CC0 1.0 Universal
+https://polyhaven.com/en/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source panorama
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_01_1k.hdr
+
+The vehicle paint, glass, lamps and chrome sample a local derivative of
+this panorama. tools/traffic/probe.mjs decodes the 1K HDR, log-encodes its
+linear RGB radiance and writes public/traffic/street.webp (125,200 bytes).
+The original HDR is only used during conversion and is not shipped.
+
+Vehicle geometry, tread patterns, trim, markings, plates and materials
+in src/systems/traffic are generated specifically for this project.
+The vehicle subsystem includes no external models.
+
+Visual reference for taxi proportions and livery only
+https://commons.wikimedia.org/wiki/File:NYC_Taxi_Toyota_Camry_(53246681657).jpg
+No pixels from this reference are included in the project.
+
+Evanston overhead utilities
+
+Rough Wood by Rob Tuytel, Poly Haven. CC0 1.0 Universal.
+https://polyhaven.com/a/rough_wood
+https://polyhaven.com/license
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg
+
+The 1K color and OpenGL normal scans were resampled to 768 px and compressed as local WebP textures.
+Pole assemblies, cable curves, insulators, transformers, hardware and birds are original procedural geometry.
+The routes are generated scenery inferred from the district road and home layout. They are not an infrastructure survey.
+
+Harbor water, launches and storm effects
+
+The mesh profiles, boat design, procedural slope and foam textures, and
+shaders are original to this project. The water system uses the game's map
+polygons, building state and sky lighting. No external visual assets are
+bundled or fetched by this module.
+
+Visual references consulted during development
+
+Praneeth Thalla, NYC Ferry, July 2021
+https://commons.wikimedia.org/wiki/File:NYC_Ferry.jpg
+
+Francisco Diez, Lower Manhattan Skyline at night from the Jersey side,
+August 2009
+https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_at_night_from_the_Jersey_side_August_2009.jpg
+
+Both photographs were viewed for scale, surface and lighting reference.
+Neither photograph is included in the game.
+
+SOUND EFFECTS  /  Freesound recordings edited for this game, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+traffic • blaukreuz • [120308_Manhattan59th01.wav](https://freesound.org/people/blaukreuz/sounds/212197/)
+gust • SamsterBirdies • [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/)
+howl • decembered • [Strong Wind](https://freesound.org/people/decembered/sounds/509560/)
+surf • Tom_Kaszuba • [Waves Crashing on shore](https://freesound.org/people/Tom_Kaszuba/sounds/659001/)
+roll, clap • TRP • [Close thunder in Stratford](https://freesound.org/people/TRP/sounds/717907/)
+crack • TRP • [Thunder with light rain in Toronto](https://freesound.org/people/TRP/sounds/717909/)
+blast • SamsterBirdies • [Large explosion](https://freesound.org/people/SamsterBirdies/sounds/592000/)
+boom • SamsterBirdies • [Huge explosion](https://freesound.org/people/SamsterBirdies/sounds/591998/)
+distant • AugustSandberg • [Concrete demolition](https://freesound.org/people/AugustSandberg/sounds/270300/)
+slab1–4 • peridactyloptrix • [Digger smashing concrete (edited)](https://freesound.org/people/peridactyloptrix/sounds/222884/)
+stones1–4 • AlanCat • [rockfall2a.wav](https://freesound.org/people/alancat/sounds/389303/)
+wall • spookymodem • [Falling Rock.wav](https://freesound.org/people/spookymodem/sounds/202098/)
+steel1–3 • hinchinbrook • [Metallic Groan](https://freesound.org/people/hinchinbrook/sounds/496836/)
+plate • unfa • [Glass Break](https://freesound.org/people/unfa/sounds/221528/)
+glass • 221Beimesche • [Glass Shattering and Falling](https://freesound.org/people/221Beimesche/sounds/336425/)
+tinkle1 • FunWithSound • [Glass Tinkle 2](https://freesound.org/people/FunWithSound/sounds/390730/)
+tinkle2 • FunWithSound • [Glass Tinkle 3](https://freesound.org/people/FunWithSound/sounds/390732/)
+siren • TRP • [Distant ambulance pass in Toronto](https://freesound.org/people/TRP/sounds/717560/)
+
+FIRE  /  inferno.mp3 generated for Earth.exe with OpenAI Sound, edited and mixed locally.
+
+SOFTWARE AND TYPEFACES
+
+three
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+earcut
+
+ISC License
+
+Copyright (c) 2026, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+@mapbox/vector-tile
+
+Copyright (c) 2024, Mapbox
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+    * Neither the name of Mapbox nor the names of its contributors
+      may be used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+@mapbox/point-geometry
+
+Copyright (c) 2024, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+pbf
+
+Copyright (c) 2026, Mapbox
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of pbf nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+rbush
+
+MIT License
+
+Copyright (c) 2024 Volodymyr Agafonkin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+quickselect
+
+ISC License
+
+Copyright (c) 2024, Vladimir Agafonkin
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+fflate
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@fontsource/barlow-condensed
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+@fontsource/ibm-plex-mono
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+@fontsource-variable/space-grotesk
+
+Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+

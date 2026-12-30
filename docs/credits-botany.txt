@@ -1,0 +1,47 @@
+Botany - park understory and street planting
+
+Powered by Poly Haven
+https://polyhaven.com/license
+The source textures listed below are dedicated to the public domain under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01 - Rico Cilliers
+https://polyhaven.com/a/shrub_01
+Broad leaves and branch sprays
+
+Periwinkle Plant - Amal Kumar
+https://polyhaven.com/a/periwinkle_plant
+Oval leaves and flowers
+
+Fern 02 - Rob Tuytel (scan), Rico Cilliers (modeling)
+https://polyhaven.com/a/fern_02
+Fern fronds
+
+Grass Medium 01 - Rob Tuytel (photography), Rico Cilliers (modeling)
+https://polyhaven.com/a/grass_medium_01
+Grass blades, tufts and seed heads
+
+Flower Gazania - James Ray Cock (modeling), Jenelle van Heerden (photography)
+https://polyhaven.com/a/flower_gazania
+Daisy-like blooms
+
+The game ships a single locally packed atlas at public/botany/beds.webp.
+The offline generator in tools/botany/atlas.ts extracts individual plants and
+leaves from the 1K diffuse and opacity maps, composes sprays and clumps, adds
+procedural material textures and extends colors into transparent edges for
+mipmaps. All planting geometry, fencing and containers are generated in code.
+
+Source file patterns use the last path component of each asset link as {id}.
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/{id}/{id}_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/png/1k/{id}/{id}_alpha_1k.png
+Periwinkle Plant uses the following opacity map.
+https://dl.polyhaven.org/file/ph-assets/Models/png/1k/periwinkle_plant/periwinkle_plant_opacity_1k.png
+
+The perennial drifts were inspired by the gardens at The Battery.
+https://www.thebattery.org/about-us/gardens/
+Planting is illustrative and follows the project's existing map polygons.
+No imagery from The Battery is included.
+
+Run tsx tools/botany/atlas.ts to rebuild the atlas.
+Run tsx --test tests/botany/botany.test.ts to check behavior.
+Run tsx tools/botany/audit.ts to check planting against the three city maps.

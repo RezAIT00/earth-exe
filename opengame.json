@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Earth.exe",
+  "tagline": "Pick a city. Unleash a disaster. Walk through the aftermath.",
+  "description": "Shatter a single window or send a tsunami through downtown. Combine 16 powers, watch the damage spread from rooftop to street, then rewind for a slow-motion replay. Explore districts built from real maps or race the clock to evacuate survivors. Buildings and disaster physics are fictional reconstructions.",
+  "genre": "simulation-management",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "controls": ["keyboard", "mouse", "touch"],
+  "requires": { "orientation": "landscape", "renderer": "webgl2" },
+  "leaderboards": [{ "key": "rescue", "label": "Evacuation score", "order": "desc", "min": 0, "max": 99999 }],
+  "players": "single"
+}

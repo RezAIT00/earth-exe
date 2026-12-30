@@ -1,0 +1,16 @@
+EARTH.EXE rooftop finishes
+
+The offline baker in tools/roofs/finishes.mjs uses the following 1K diffuse textures from Poly Haven. The resulting coatings and packed relief/roughness textures ship locally in public/roofs. The baker samples, tints and combines the maps with original panels, hardware, wear, grilles and seams.
+
+Wood Planks Grey by Rob Tuytel
+https://polyhaven.com/a/wood_planks_grey
+Rusty Painted Metal by Amal Kumar
+https://polyhaven.com/a/rusty_painted_metal
+Corrugated Iron by Dimitrios Savva and Jenelle van Heerden
+https://polyhaven.com/a/corrugated_iron
+Red Bricks 04 by Rob Tuytel
+https://polyhaven.com/a/red_bricks_04
+
+All four are released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/

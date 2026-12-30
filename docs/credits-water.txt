@@ -1,0 +1,18 @@
+Harbor water, launches and storm effects
+
+The mesh profiles, boat design, procedural slope and foam textures, and
+shaders are original to this project. The water system uses the game's map
+polygons, building state and sky lighting. No external visual assets are
+bundled or fetched by this module.
+
+Visual references consulted during development
+
+Praneeth Thalla, NYC Ferry, July 2021
+https://commons.wikimedia.org/wiki/File:NYC_Ferry.jpg
+
+Francisco Diez, Lower Manhattan Skyline at night from the Jersey side,
+August 2009
+https://commons.wikimedia.org/wiki/File:Lower_Manhattan_Skyline_at_night_from_the_Jersey_side_August_2009.jpg
+
+Both photographs were viewed for scale, surface and lighting reference.
+Neither photograph is included in the game.

@@ -1,0 +1,56 @@
+EVANSTON CHURCHES
+
+The six exteriors, ornamental ironwork, bell, tracery and stained-glass designs
+are original interpretations for this project. No church photograph, third-party
+building model, logo or video frame is used as an in-game asset.
+
+Public-domain texture inputs
+The masonry texture combines contrast-normalized diffuse and tangent-space
+normal data from the following four Poly Haven scans. Cropped, reduced,
+repacked and converted to WebP for this project. All four are CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Rustic Stone Wall 02 — Amal Kumar
+https://polyhaven.com/a/rustic_stone_wall_02
+
+Red Bricks 04 — Rob Tuytel
+https://polyhaven.com/a/red_bricks_04
+
+Roof Slates 03 — Rob Tuytel
+https://polyhaven.com/a/roof_slates_03
+
+Stone Wall 02 — Charlotte Baglioni (photography), Dario Barresi (processing)
+https://polyhaven.com/a/stone_wall_02
+
+Locations, names, nearby roads and outlines
+© OpenStreetMap contributors. The district extract is made available under
+the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Architectural and address references
+The following were consulted for factual context only. The modeled heights,
+facade details, window patterns, grounds and signage are artistic estimates.
+
+Granacki Historic Consultants, Architectural Resources in the Evanston
+Lakeshore Historic District, City of Evanston, 2012
+https://cityofevanston.org/Documents/Departments/Community%20Development/Planning%20and%20Zoning/Historic%20Preservation/Historic%20Districts/Lakeshore%20Historic%20District%20Resource%20Inventory.pdf?t=202601161453250#page=44
+
+Landmarks Illinois, St. Luke's Episcopal Church, Battle Cloister
+https://www.landmarks.org/monument_type/st-lukes-episcopal-church-battle-cloister/
+
+St. Luke's Episcopal Church
+https://www.stlukesevanston.org/visit
+
+Hemenway United Methodist Church
+https://hemenwayumc.com/about
+
+St. John XXIII Parish, St. Nicholas site
+https://www.stjohn23evanston.org/contact--directions.html
+
+First Congregational Church of Evanston
+https://www.firstchurchevanston.org/
+
+Edgar Miller Legacy, First Presbyterian Church of Evanston
+https://www.edgarmiller.org/first-presbyterian-church-of-evanston

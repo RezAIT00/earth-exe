@@ -1,0 +1,201 @@
+// Verify the search box and streamed tile boundary through the shipped UI.
+// Use the local catalog, and simulate an unavailable map service after Enter.
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+const [name='search',url='http://127.0.0.1:5184/']=process.argv.slice(2)
+assert(/^[\w-]+$/.test(name))
+const root='artifacts/'+name
+fs.mkdirSync(root,{recursive:true})
+const browser=await chromium.launch({channel:'chromium',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--enable-webgl']})
+const report=[]
+try{
+  for(const touch of [false,true]){
+    const spec=touch?'touch':'desktop'
+    const page=await browser.newPage({hasTouch:touch,isMobile:touch,
+      viewport:touch?{width:844,height:390}:{width:1440,height:900},deviceScaleFactor:touch?2:1})
+    const external=[],errors=[],local=[]
+    await page.route('https://**/*',async route=>{
+      external.push(route.request().url())
+      await route.fulfill({status:503,body:'',headers:{'Access-Control-Allow-Origin':'*'}})
+    })
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('request',r=>{if(r.url().includes('local-names.json'))local.push(r.url())})
+    const shot=label=>page.screenshot({path:root+'/'+spec+'-'+label+'.png',timeout:22000,scale:'css'})
+    const choose=async s=>touch?page.locator(s).tap({timeout:9000}):page.locator(s).click({timeout:9000})
+    const search=page.locator('#search'),result=page.locator('#match-0 b')
+    const key=q=>search.press(q)
+    let queries=0
+    async function find(query,label){
+      queries++
+      await search.fill(query)
+      await page.waitForFunction(label=>document.querySelector('#match-0 b')?.textContent===label,label,{timeout:9000})
+      assert.equal(await search.getAttribute('aria-expanded'),'true')
+    }
+    await page.goto(url,{waitUntil:'domcontentloaded',timeout:50000})
+    await page.waitForSelector('#startup[hidden]',{state:'attached',timeout:45000})
+    await shot('atlas')
+    const grid=page.locator('.skylines-grid'),items=grid.locator('button')
+    const featured=['Dubai','Shanghai','Tokyo','London','Singapore','Paris']
+    const sizes=touch?[[568,320],[640,360],[812,375],[932,430],[1024,768],[844,390]]:[[1280,720],[1440,900]]
+    for(const [width,height] of sizes){
+      await page.setViewportSize({width,height})
+      await choose('[data-act=skylines]')
+      await grid.waitFor({state:'visible',timeout:5000})
+      await page.evaluate(()=>document.fonts.ready)
+      assert.deepEqual(await items.locator('b').allTextContents(),featured)
+      await items.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+      const bounds=await items.evaluateAll(buttons=>buttons.map(b=>{
+        const {left,top,right,bottom,width,height}=b.getBoundingClientRect()
+        const visible=b.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))
+        return {left,top,right,bottom,width,height,visible}
+      }))
+      await shot('skylines-'+width)
+      assert.ok(bounds.every(b=>b.left>=0&&b.top>=0&&b.right<=width&&b.bottom<=height&&b.height>=44&&b.visible),
+        width+' x '+height+' '+JSON.stringify(bounds))
+      if(!touch)assert.ok(await items.first().evaluate(el=>el===document.activeElement))
+      await choose('[data-choose="scene"]')
+      assert.equal(await grid.getAttribute('data-mode'),'scene')
+      assert.deepEqual(await items.locator('small').allTextContents(),['Atomic blast','Black hole','Earthquake','Meteor','Tsunami','Lightning'])
+      await items.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+      await page.waitForTimeout(180)
+      await shot('scenes-'+width)
+      assert.ok(await items.evaluateAll(cards=>cards.every(el=>{
+        const b=el.getBoundingClientRect()
+        return b.bottom<=innerHeight&&b.top>=0&&el.contains(document.elementFromPoint(b.x+10,b.y+10))
+      })))
+      await choose('[data-choose="explore"]')
+      assert.equal(await grid.getAttribute('data-mode'),'explore')
+      if(!touch){
+        await items.first().focus()
+        await page.keyboard.press('ArrowDown')
+        await page.keyboard.press('ArrowRight')
+        assert.ok(await items.nth(4).evaluate(el=>el===document.activeElement))
+        await page.keyboard.press('Escape')
+      }else await choose('dialog [data-act=dismiss]')
+      await page.waitForSelector('dialog[open]',{state:'detached',timeout:6000})
+    }
+    assert.deepEqual(external,[])
+    if(!touch){
+      await page.keyboard.press('/')
+      assert.ok(await search.evaluate(el=>el===document.activeElement))
+    }
+    await search.focus()
+    assert.equal(await page.locator('#match-0 small').textContent(),'Burj Khalifa')
+    await shot('built-in')
+    assert.deepEqual(await page.locator('#matches b').allTextContents(),featured)
+    await key('ArrowUp')
+    assert.equal(await search.getAttribute('aria-activedescendant'),'match-5')
+    await page.locator('#match-5').scrollIntoViewIfNeeded()
+    assert.ok(await page.locator('#match-5').evaluate(el=>{
+      const rect=el.getBoundingClientRect()
+      return el.contains(document.elementFromPoint(rect.left+12,rect.top+rect.height/2))
+    }))
+    await find('Sands SkyPark','Singapore')
+    for(const site of ['Supertree Grove','Gardens by the Bay','Supertree Observatory','OCBC Skyway','Flower Dome','Cloud Forest']){
+      await find(site,'Singapore')
+      assert.equal(await page.locator('#match-0 small').textContent(),site)
+    }
+    await find('Cocoon Tower','Tokyo')
+    await find('Tower Bridge','London')
+    await find('Jin Mao Tower','Shanghai')
+    await find('Tour Eiffel','Paris')
+    await find('Willis Tower','Chicago')
+    assert.equal(await page.locator('#match-0 small').textContent(),'Willis Tower')
+    await find('One World Trade Center','New York')
+    await find('Address Sky View','Dubai')
+    assert.equal(await page.locator('#match-0 small').textContent(),'Address Sky View')
+    await find('Address Downtown','Dubai')
+    assert.equal(await page.locator('#match-0 small').textContent(),'Address Downtown')
+    for(const site of ['Dubai Fountain','Souk Al Bahar','Souk Al Bahar Bridge']){
+      await find(site,'Dubai')
+      assert.equal(await page.locator('#match-0 small').textContent(),site)
+    }
+    await find('Burj Khalifa','Dubai')
+    await find('New York, NY','New York')
+    await key('ArrowDown')
+    assert.equal(await search.getAttribute('aria-activedescendant'),'match-0')
+    await key('Escape')
+    assert.equal(await search.getAttribute('aria-expanded'),'false')
+    await find('Sao Paulo','São Paulo')
+    await find('Paris, France','Paris')
+    await find('York','York')
+    await search.fill('90, 181')
+    await page.locator('#matches p').waitFor({timeout:4000})
+    assert.equal(await result.count(),0)
+    await key('Enter')
+    assert.equal(await page.evaluate(()=>document.body.dataset.stage),'atlas')
+    assert.equal(local.length,0)
+    await find('花穹','Singapore')
+    assert.equal(await page.locator('#match-0 small').textContent(),'Flower Dome')
+    await find('서울','Seoul')
+    await find('دبي','Dubai')
+    await find('東京','Tokyo')
+    await shot('native')
+    if(touch)await choose('#match-0')
+    else await key('Enter')
+    const selected=page.locator('.station[aria-pressed=true]')
+    assert.equal(await selected.locator('b').textContent(),'Tokyo')
+    await find('35.681236° N, 139.767125° E','Map pin')
+    await shot('pin')
+    if(touch)await choose('#match-0')
+    else await key('Enter')
+    assert.equal(await selected.locator('b').textContent(),'Map pin')
+    assert.match(await selected.locator('small').textContent(),/35.6810°N\s+139.7670°E/)
+    assert.equal(local.length,url.startsWith('file:')?0:1)
+    assert.deepEqual(external,[])
+    await choose('[data-act=enter]')
+    await page.locator('dialog[open] .subtle[data-act=dismiss]').waitFor({timeout:20000})
+    assert.match(await page.locator('dialog[open]').innerText(),/city unavailable/i)
+    assert.deepEqual(external,['https://tiles.openfreemap.org/planet'])
+    await choose('dialog[open] .subtle[data-act=dismiss]')
+    await choose('[data-city=nyc]')
+    assert.equal(await selected.locator('b').textContent(),'New York')
+    assert.equal(await page.locator('.station').count(),4)
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes('139.767')),false)
+    await choose('[data-act=skylines]')
+    if(touch)await items.nth(4).tap()
+    else{
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('Enter')
+    }
+    await page.waitForSelector('.power-tray',{timeout:75000})
+    assert.equal(await page.locator('.location b').textContent(),touch?'Singapore':'London')
+    await choose('[data-act=leave]')
+    await selected.waitFor({timeout:14000})
+    assert.equal(await selected.locator('b').textContent(),touch?'Singapore':'London')
+    await selected.locator('img').evaluate(img=>img.decode())
+    assert.deepEqual(external,['https://tiles.openfreemap.org/planet'])
+    await find('OCBC Skyway','Singapore')
+    if(touch)await choose('#match-0')
+    else await key('Enter')
+    assert.equal(await selected.locator('small').textContent(),'OCBC Skyway')
+    await choose('[data-act=enter]')
+    await page.waitForSelector('.power-tray',{timeout:75000})
+    assert.equal(await page.locator('.location small').textContent(),'OCBC Skyway')
+    await choose('[data-act=view]')
+    await page.waitForFunction(()=>document.querySelector('[data-act=view] span')?.textContent==='Aerial')
+    await page.waitForTimeout(700)
+    await shot('skyway')
+    await choose('[data-act=view]')
+    await choose('[data-act=leave]')
+    await selected.waitFor({timeout:14000})
+    const landmark=touch?'Souk Al Bahar Bridge':'Souk Al Bahar'
+    await find(landmark,'Dubai')
+    if(touch)await choose('#match-0')
+    else await key('Enter')
+    assert.equal(await selected.locator('small').textContent(),landmark)
+    await choose('[data-act=enter]')
+    await page.waitForSelector('.power-tray',{timeout:75000})
+    assert.equal(await page.locator('.location b').textContent(),'Dubai')
+    await page.waitForTimeout(570)
+    await shot('landmark')
+    assert.deepEqual(external,['https://tiles.openfreemap.org/planet'])
+    assert.deepEqual(errors,[])
+    report.push({spec,queries,landmark,skylines:featured,layouts:sizes.length,extraDataRequests:local.length,external,errors})
+    console.log(report.at(-1))
+    fs.writeFileSync(root+'/report.json',JSON.stringify(report,null,2))
+    await page.close()
+  }
+}finally{await browser.close()}

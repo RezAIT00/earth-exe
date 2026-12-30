@@ -1,0 +1,83 @@
+EARTH.EXE  /  Shops  /  Image sources and packing
+
+The three local WebP atlases in public/shops are the only shipped image assets for shops.
+All shop names, decals, address plates and graphic marks are original canvas drawings.
+They represent fictional businesses. System font families supply the typography.
+
+public/shops/finish.webp  (2048 x 1024)
+
+The source HDRI and PBR texture maps below are from Poly Haven under CC0 1.0.
+License  https://polyhaven.com/license
+Deed     https://creativecommons.org/publicdomain/zero/1.0/
+
+Modern Evening Street
+Grzegorz Wronkowski
+https://polyhaven.com/a/modern_evening_street
+modern_evening_street.hdr
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/modern_evening_street_2k.hdr
+The packer selects the horizon band, then exposure-compresses radiance for glass reflections.
+
+Brick Wall 001
+Dimitrios Savva (photography), Rob Tuytel (processing)
+https://polyhaven.com/a/brick_wall_001
+brick_wall_001.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg
+brick_wall_001-normal.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_nor_gl_1k.jpg
+
+Grey Plaster 03
+Rob Tuytel
+https://polyhaven.com/a/grey_plaster_03
+grey_plaster_03.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster_03/grey_plaster_03_diff_1k.jpg
+grey_plaster_03-normal.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster_03/grey_plaster_03_nor_gl_1k.jpg
+Each material contributes one diffuse image and one OpenGL normal map, resized to 512 x 512.
+
+public/shops/rooms.webp  (2496 x 1248)
+
+Sixteen original fictional shop interiors created with the built-in OpenAI ImageGen tool.
+Two square source sheets, both generated from text only. Each sheet has two columns and
+four rows. The packer resizes each to 1248 x 1248 and puts sheet A to the left of sheet B.
+
+public/shops/goods.webp  (2048 x 512)
+
+Eight original displays from a transparent source sheet made with the built-in OpenAI
+ImageGen tool. The packer extracts each group from the transparent grid, scales it and
+adds clear gutters. At runtime the shop atlas adds its own dollar price cards.
+
+For offline repacking, put the five Poly Haven source files in artifacts/shops/source/
+under the local filenames immediately above each URL. From the project root run
+
+node tools/shops/pack.mjs path/to/sheet-A.png path/to/sheet-B.png path/to/sheet-C.png
+
+Original generated files (local session copies only)
+A   exec-0c32be20-155c-4e8f-b359-1d08a1f1b2d3.png
+B   exec-e1d7426f-d1d5-42d7-8d64-78cd9e60e443.png
+C   exec-0aa46279-9dd9-456c-9474-6a4634ace850.png
+
+ImageGen prompt A
+
+One production game asset, a single square 1:1 photoreal photographic texture atlas, ideally 2048 by 2048. A precise contact sheet of EIGHT unbranded retail shop INTERIOR photographs in an absolutely straight grid TWO equal columns by FOUR equal rows, all 8 images have exact 2:1 wide panoramic landscape aspect ratio. Split canvas exactly halfway down the middle and at 25, 50 and 75 percent of canvas height. NO borders, no padding, no spaces, no rounded corners, no labels. Each cell fills edge to edge, no exterior at all. The interiors for contemporary Manhattan commercial ground floors are photographed from the threshold at human eye level looking straight, square-on into the room, in front of the counter. Real urban architecture magazine photos, finely resolved, physical micro-detail and material imperfection, believable warm practical lighting, good contrast, pockets of cool shadows, subtle grain. Fairly level straight verticals, front and rear parallel, compressed 35mm perspective centered around middle, interior walls continue past image on left and right. Show interior from floor to ceiling, ceiling at very top 10%, shadowed floor strip at bottom 10%, rooms about 6 meters wide. Each commercial space tells a little story of ordinary daily use, anchors of detail in the middle ground, deep shelving at back, no people. Each photo is quite different. 
+Top row LEFT independent urban grocer, bustling density of beautiful fresh produce under small track lights arranged in low slanted rustic wooden crates of red tomatoes leafy greens lemons melons and baskets of apples in middle ground, tall shelves at the back, realistic variety and small paper labels. Top row RIGHT warm Scandinavian artisan bakery, brass and glass pastry case overflowing with detailed golden croissants, island counter with espresso machine, artisan breads in wicker baskets on oak shelves at the back, soft amber pendant bulbs, chalk slates. 
+Second row LEFT intimate New York restaurant in an old brick building, dark ruby leather booths, little set tables and bentwood chairs, pools of light from elegant opal pendant lamps, bar and bottles behind, framed old photos on side walls. Second row RIGHT bright cool-toned modern bank branch lobby with architect-designed pale limestone counters, front of a few self-service ATMs inset in a navy slatted wall, deep glass partitions to offices, indoor fiddle leaf tree to one side, reflective travertine floor.
+Third row LEFT richly detailed independent secondhand bookseller, floor-to-ceiling shelving and aisle of real colorful books, table piles of books, teal reading lamps, small reading nook, old walnut shelving and oriental runner. Third row RIGHT tall elegant art deco Manhattan apartment reception lobby, deep bronze elevator doors at rear, veined marble walls, bronze and frosted glass sconces, small dark wood concierge desk to right, dark polished patterned floor and restrained indoor plants. 
+Fourth row LEFT contemporary florist packed with lush highly photoreal green foliage, big cut flower bouquets in pinks, peach, white and yellow in zinc buckets at various heights, tall potted palms, old painted shelves, soft natural light. Fourth row RIGHT authentic New York corner delicatessen with white subway wall tiles, refrigerated cold cut display counter, metal slicer, salamis hanging, drinks fridge and shelves packed full of colorful jars and unbranded goods, fluorescent strip lights. 
+Absolute realism like real DSLR photographs. No CGI, no illustration, no logos, no legible text, no signage, no storefront, no windows or mullions in front, no glass reflections obscuring the entrance, no exterior or street or people. Do not crop the bottom row off. Each photograph a full wide rectangle.
+
+ImageGen prompt B
+
+A single SQUARE 1:1 production texture sheet of 8 highly realistic architectural interior photographs. Divide the square precisely into TWO equal columns and FOUR equal rows. Edges at 25%, 50%, 75% vertically, split exactly down middle horizontally. Eight wide rectangular 2:1 format crisp commercial retail interior photos directly touching each other. No borders, separators, margins or captions. Every cell is an immersive photograph from just inside the shop entrance, looking straight ahead as if standing on the threshold at 1.6m eye height facing back wall. Straight level perfectly parallel upright walls. Wide storefronts, show from ceiling at top to strip of floor at bottom with perspective vanishing near center. Rooms lit by warm practical lights with specular highlights, textured materials and real equipment. Natural rich photographic colors, fine detail, pleasantly lived-in. A sense of a deep business extending back into the building, furniture in foreground at both sides, light tails off in the distance. No windows, doors or frames between viewer and interiors. No text, letters, symbols, logos, people, exterior pavement, exterior shots, collage overlaps, watermarks or graphics. Make the 8 interiors different contemporary Manhattan establishments:
+Row one left organic specialty food store aisle with dark wood sloped shelves of fresh apples and fruit on right, left wall coolers of greens, rows of colorful unbranded food packaging, little hand baskets. Row one right trendy warm Brooklyn cafe with forest green wall tiles, white espresso machine with stacks of cups to left, warm copper pendant lighting, pastry display, small bistro tables with bentwood chairs, large trailing plants and shelf of coffee bags behind counter.
+Row two left busy but empty elegant Italian neighborhood trattoria, sunny warm harvest plaster, white linen tablecloths and stemmed glasses, olive oil bottles, terracotta floor, classic posters of Italian countryside, wicker pendants. Row two right a high-end marble bank lobby in a historic Manhattan building, inlaid green marble wall veneer, bank teller counter and row of black and bronze ATMs, plush blue seating, framed abstract art.
+Row three left front tables of books laid out in a beautiful sunlit contemporary bookstore, rows of real colorful unbranded books, powder-coated white shelving, large hanging white globe lanterns. Row three right a modern upmarket tall office tower lobby, sculpted oak slat ceiling with sophisticated linear recessed lighting, elegant black granite wall, steel elevator doors center rear, tall planters, reception desk and modern seating on one side.
+Row four left densely packed chic boutique plant store filled with a huge variety of fine fern foliage, white and lavender flowers and vines trailing off overhead racks, terra cotta pots of green plants and brown paper wrapped bouquets. Row four right an authentic Italian-American sandwich deli counter with striped red and white trimming, rolls overflowing in baskets, meat display case with cheeses and prepared foods, a fridge with drinks and rows of shelves with pantry goods behind. Fill the ENTIRE sheet keeping exact 2 columns x 4 rows of photographs. No stylization, NO illustration, no CGI.
+
+ImageGen prompt C
+
+Create a single square transparent 1:1 photographic game texture sheet, exactly 2 columns x 4 rows of 8 distinct isolated unbranded shop window displays, arranged on transparent alpha. The sheet is square and divided into eight equal very wide cells with aspect ratio 2:1. Each of the eight groups fits entirely within a cell with a slim transparent margin around all four edges for cutting, invisible divisions at x 50 percent and y 25, 50 and 75 percent. NO dividing lines. Every item isolated, entirely contained, full group visible down to straight bottom. No overlaps between cells. Same retail catalog photography viewpoint, human eye-level looking horizontally directly at the front of each display. Warm soft directional sidelight with rich natural colors, perfect realistic physical detail, tiny paper labels, glass specular highlights, fine materials like real DSLR product photos. No visible logos, no people, no large text or signage. Each set of objects is the small display in one commercial shopfront. Each cluster fills most of its own 2:1 horizontal cell. NO interiors, rooms or backgrounds, NO frames or windows, NO walls, NO floor. Exact contents:
+Top row, left: two weathered shallow slatted wooden crates overflowing with very realistic bright oranges with leaves and red apples, little handwritten price cards stuck in. Top row, right: woven bakery bread basket full of assorted artisan loaves and baguettes on left, taller glass dome covering croissants with golden brown flaky pastry beside it on the right, on an oak tray.
+Second row, left: Italian restaurant front windowsill with a cluster of two tall dark wine bottles, a small clear vase of airy fresh olive twigs, a little amber glowing votive and two gleaming wineglasses together on narrow wood plank. Second row, right: lush dark green leaves of a bird's nest fern and broad fresh tropical foliage spilling out of a low, wide dark rectangular polished black planter pot.
+Third row, left: a disorderly group of tall and short stacks of real hardcover books with colorful vintage dust jackets, several upright books standing together and a small brass bookend on a wood board. Third row, right: narrow decorative brushed brass rectangular planter holding a row of sculptural white orchids with dark green leaves, upscale Manhattan building lobby decoration.
+Bottom row, left: fresh cut flowers in three short galvanized zinc buckets standing close in a row with clustered pale cream roses, coral tulips, pink peonies and greenery spilling out. Bottom row, right: small wooden retail merchandise display shelf holding an assortment of neatly lined up olive oil bottles, tins of tomatoes, colorful Italian pasta boxes, jars of pickles and condiments with tiny shelf price labels. Real artisanal Italian deli merchandise in two levels. Keep the bottom row wholly visible including the bottom edge, nothing cropped.
+Photorealistic texture, no cartoon, no CGI, no fake checkerboard. 8 separate isolated clusters, transparent background between and around them.

@@ -1,0 +1,68 @@
+.atlas-tools{display:flex;gap:8px;align-items:center}
+.skylines-key{
+  background:rgba(10,16,24,.8);border:1px solid var(--line);border-radius:var(--corner);
+  backdrop-filter:blur(10px);height:46px;gap:9px;padding:0 16px;font:600 15px var(--sans)
+}
+dialog.all-skylines{width:min(1100px,calc(100vw - 2*var(--safe-x) - 56px),165dvh);max-width:96vw}
+.all-skylines .dialog-body{max-height:93dvh}
+.all-skylines header{border:0;padding:23px 25px 0}
+.all-skylines header>div{display:flex;align-items:center;gap:18px}
+.all-skylines header .skyline-modes{margin-left:auto;gap:0;padding:2px;background:#060b1280;border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff24}
+.skyline-modes button{height:44px;font:600 14px var(--sans);padding:0 16px;border-radius:8px;gap:8px;color:#c9d4de}
+.skyline-modes button[aria-pressed=true]{background:#424e5c;color:white;box-shadow:inset 0 0 0 1px #ffffff22}
+.skyline-modes button[data-choose=scene][aria-pressed=true],.replay-control button[data-act=takeover]{background:var(--accent);color:#180c06}
+.skyline-modes button:focus-visible{outline:2px solid white;outline-offset:-2px}
+.skylines-grid[data-mode=scene] button small{font-weight:650}
+.skylines-grid[data-mode=scene] button svg{color:var(--bright)}
+@media(max-height:600px),(max-width:860px){
+  .skyline-modes button{font-size:12px;padding:0 10px;gap:5px}
+  .all-skylines header .skyline-modes{padding:0}
+}
+@media(max-width:695px){.all-skylines header div.eyebrow{display:none}}
+@media(max-width:555px){.skyline-modes button svg{display:none}.skyline-modes button{padding:0 7px}}
+.all-skylines header .eyebrow{order:1;color:#c4cfd9;margin:0;letter-spacing:.09em;display:flex;align-items:center;gap:8px}
+.all-skylines header .eyebrow:before{content:"";display:block;width:6px;height:6px;border-radius:100%;background:#75daaf}
+.all-skylines article{padding:19px 24px 24px}
+.all-skylines footer{display:none}
+.skylines-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.skylines-grid button{
+  position:relative;background:#212e38;isolation:isolate;overflow:hidden;aspect-ratio:1.5;
+  text-align:left;justify-content:space-between;align-items:end;gap:6px;min-width:0;
+  border-radius:var(--corner);touch-action:pan-y;padding:16px;box-shadow:inset 0 0 0 1px #ffffff23
+}
+.skylines-grid button img,.skylines-grid button:before{
+  position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover
+}
+.skylines-grid button:before{content:"";z-index:-1;background:linear-gradient(0deg,#030608fa,#04091080 29%,#080e1400 67%)}
+.skylines-grid span{display:grid;gap:3px;min-width:0}
+.skylines-grid b,.skylines-grid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skylines-grid b{font:800 clamp(22px,3.45vw,34px)/1 var(--display);text-transform:uppercase}
+.skylines-grid small{font:500 13px var(--sans);color:#e0e7ef}
+.skylines-grid svg{margin-bottom:3px}
+.skylines-grid button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(hover:hover){
+  .skylines-key:hover{background:#243141;border-color:#ffffff73}
+  .skylines-grid button:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+  .skylines-grid button:hover svg{color:var(--bright)}
+  .skylines-grid img{transition:transform .5s cubic-bezier(.2,.72,.32,1)}
+  .skylines-grid button:hover img{transform:scale(1.042)}
+}
+@media(max-height:600px),(max-width:860px){
+  .skylines-key{height:44px;font-size:14px;gap:6px;padding:0 12px}
+  .all-skylines header{padding:9px 13px 0}
+  .all-skylines header h2{font-size:29px}
+  .all-skylines header .eyebrow{font-size:9px}
+  .all-skylines article{padding:10px 13px 13px}
+  .skylines-grid{gap:7px}
+  .skylines-grid button{padding:9px;aspect-ratio:1.57}
+  .skylines-grid b{font-size:clamp(17px,5.8vh,24px)}
+  .skylines-grid small{font-size:clamp(10px,2.83vh,12px)}
+  .skylines-grid button svg{width:15px}
+}
+@media(max-height:355px),(max-width:610px){
+  .skylines-grid button{aspect-ratio:1.71;gap:2px}
+  .skylines-grid button svg{display:none}
+  .skylines-grid span{gap:1px}
+  .skylines-key{font-size:13px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.skylines-grid button:hover img{transform:none}}

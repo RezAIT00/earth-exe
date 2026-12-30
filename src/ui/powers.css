@@ -1,0 +1,46 @@
+.browse-powers {background:linear-gradient(160deg,#303f51,#101922 85%)}
+.browse-powers .grid-mark {position:absolute;width:32%;height:32%;top:22%;left:34%;color:#ff9667}
+.browse-powers[aria-pressed=true] .grid-mark {top:4px;left:auto;right:4px;width:23%;height:auto;color:white;filter:drop-shadow(0 1px 2px #111)}
+.power .art.expansion {background-size:500% 200%;background-image:url('/ui/extra-powers.webp')}
+.power-tray .browse-powers[aria-pressed=true] span {padding-inline:2px;font-size:clamp(9px,calc(var(--tile)*.155),16px)}
+dialog.all-powers {width:min(800px,calc(100vw - 2*var(--safe-x) - 36px),126dvh);max-width:98vw}
+.all-powers .dialog-body {max-height:min(92dvh,840px)}
+.all-powers header {padding:16px 22px}
+.all-powers article {padding:15px 20px 12px}
+.all-powers footer {display:none}
+.power-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.1dvh,11px);padding:2px}
+.power-grid .power {container-type:size;width:100%;height:clamp(52px,15.3dvh,148px);border-radius:6px}
+.power-grid .power .art {
+  inset:50% auto auto 50%;translate:-50% -50%;width:max(100cqw,100cqh);height:max(100cqw,100cqh);
+  filter:saturate(.85) brightness(.95);transform:scale(1.018)}
+.power-grid .power:hover .art,.power-grid .power:focus-visible .art {transform:scale(1.08);filter:brightness(1.17)}
+.power-grid .power span {font-size:clamp(14px,min(2.65dvh,3.6vw),22px);bottom:9px}
+.power-grid .power:focus-visible {outline:2px solid white;outline-offset:1px}
+.power-grid .power:after {background:linear-gradient(0deg,#060b15f7,transparent 62%)}
+.power-caption {font-size:14px;color:#c7d1dd;min-height:1.25em;margin:12px 3px 1px}
+.mobile .power-caption {display:none}
+.mobile .all-powers article {padding-bottom:14px}
+@media (max-height:670px) {
+  dialog.all-powers {width:min(780px,calc(100vw - 2*var(--safe-x) - 22px),165dvh)}
+  .all-powers header {padding:3px 12px 3px 16px}
+  .all-powers header h2 {font-size:clamp(22px,5.5vh,28px)}
+  .all-powers header .eyebrow {display:none}
+  .all-powers article,.mobile .all-powers article {padding:7px 10px 10px}
+  .power-grid {gap:6px}
+  .power-grid .power {height:clamp(44px,calc((91dvh - 95px)*.25),105px)}
+  .power-grid .power span {bottom:5px;font-size:clamp(13px,3.7dvh,19px)}
+  .power-caption {display:none}
+}
+@media (min-width:1025px) and (max-width:1120px) {
+  .hud {--tile:min(7vw,82px)}
+}
+@media (max-width:1024px),(max-height:640px){
+  .hud {--tile:clamp(50px,min(8.32vw,15.4vh),78px)}
+}
+@media (max-width:711px){
+  .hud {--tile:clamp(44px,8.1vw,58px)}
+  .power-tray .browse-powers[aria-pressed=true] span {font-size:9px}
+}
+@media (orientation:portrait) and (max-aspect-ratio:.94){
+  .hud {--tile:clamp(44px,12vw,72px)}
+}

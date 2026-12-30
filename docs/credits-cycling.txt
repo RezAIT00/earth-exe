@@ -1,0 +1,21 @@
+Earth.exe cycling
+
+The road bike, city bike, locks, rack sleeves, accessories, helmet,
+materials and riding motion were authored for this game in TypeScript.
+
+The commuter reuses the project's local man-in-t-shirt.bin mesh and colour
+map. The original character was created by Grab3D. The source model page
+and the Armature metadata of the rigged GLB specify CC0 1.0 Universal.
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb
+https://creativecommons.org/publicdomain/zero/1.0/
+Source SHA-256 FD28741177F5DDA9942AA444B3035D11D07D80F7B70044445ECECB1586D98D5F
+
+The bind pivots were computed from the inverse bind matrices of that
+verified GLB. This module builds its own 64-pose pedalling cycle, fits the
+fingers to the grips and modifies leg weights for deep knee flexion.
+The original conversion is described in credits-crowds.txt.
+
+The routes follow the project's Evanston street data. Map data copyright
+OpenStreetMap contributors, available under the Open Database License.
+https://www.openstreetmap.org/copyright

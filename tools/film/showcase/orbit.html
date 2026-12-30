@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="/ui/earth.svg"><title>Earth.exe orbit camera</title>
+<style>*{margin:0}canvas{width:100vw;height:100dvh;display:block}</style>
+<body><canvas></canvas><script type="module">
+import * as T from 'three'
+import createGlobe from '../../../src/systems/globe/index.ts'
+// Same Earth renderer, photographed with an offset lens for space beside
+// the limb. No image backdrop or flat map transition.
+const canvas=document.querySelector('canvas')
+const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:true})
+renderer.toneMapping=T.ACESFilmicToneMapping
+renderer.toneMappingExposure=1
+renderer.outputColorSpace=T.SRGBColorSpace
+renderer.setSize(innerWidth,innerHeight,false)
+renderer.info.autoReset=false
+const lens=new T.Vector3(0,0,1)
+const draw=renderer.render.bind(renderer)
+renderer.render=(scene,camera)=>{
+  const surface=scene.getObjectByName('Earth • orbital view')
+  if(surface&&!surface.material.uniforms.uLens){
+    const m=surface.material
+    m.uniforms.uLens={value:lens}
+    m.vertexShader='uniform vec3 uLens;\n'+m.vertexShader.replace('position.xy * uSpan.xy','(position.xy + uLens.xy) * uSpan.xy * uLens.z')
+  }
+  draw(scene,camera)
+}
+const globe=createGlobe(renderer,canvas,'high')
+globe.setActive(false)
+if(!await globe.ready)throw Error('Orbital textures did not arrive')
+globe.focus(40.7095,-74.0113,true)
+globe.render(0)
+window.orbital={renderer,render([lat,lon,travel,shiftX,shiftY,field],dt){
+  lens.set(shiftX,shiftY,field)
+  globe.focus(lat,lon,true)
+  globe.zoomToCity(travel)
+  globe.render(dt)
+}}
+window.ready=true
+</script></body></html>

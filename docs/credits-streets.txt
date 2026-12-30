@@ -1,0 +1,49 @@
+Street trees and fittings
+
+The following four source assets were published by Poly Haven under CC0 1.0
+Universal. The asset pages give the source authors and the Poly Haven license
+page covers the assets. The game ships only derived WebP texture sheets.
+
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_alpha_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_01/shrub_01_nor_gl_1k.jpg
+
+Shrub 04 by Rico Cilliers
+https://polyhaven.com/a/shrub_04
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_alpha_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_04/shrub_04_nor_gl_1k.jpg
+
+Bark Platanus by Dimitrios Savva
+https://polyhaven.com/a/bark_platanus
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_ao_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_nor_gl_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_platanus/bark_platanus_disp_1k.jpg
+
+Jolcham Oak Bark 01 by Charlotte Baglioni
+https://polyhaven.com/a/jolcham_oak_bark_01
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_ao_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_disp_1k.jpg
+
+tools/streets/atlas.ts isolates scanned blades by their midribs, reprojects
+them into palmate or pointed silhouettes and lays them on procedural twigs.
+public/streets/plane.webp contains colour and coverage at five scales.
+public/streets/veins.webp combines the reoriented scanned normals with
+individual blade tilts in RG and a simulated exposure term in B.
+
+public/streets/bark.webp uses both bark colour scans, ambient occlusion
+and local height contrast. The RG channels in public/streets/relief.webp
+contain the OpenGL normal components, with the separately normalized
+height of each bark surface in B.
+
+All geometry, material code and printed street artwork are original to this
+project. Geographic names and placements follow the shared district data
+and its map attribution. No assets were extracted from the reference video.

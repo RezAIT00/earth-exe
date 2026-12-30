@@ -1,0 +1,17 @@
+Sky photographs from Poly Haven, released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Evanston summer daylight
+Rustig Koppie (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/rustig_koppie_puresky
+Sunflowers (Pure Sky) by Sergej Majboroda, sky edits by Jarod Guest. https://polyhaven.com/a/sunflowers_puresky
+
+City daylight
+Kloofendal 48d Partly Cloudy (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+Kloofendal 38d Partly Cloudy (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+
+Shared dusk and storm
+Qwantani Sunset (Pure Sky) by Greg Zaal, sky edits by Jarod Guest. https://polyhaven.com/a/qwantani_sunset_puresky
+Approaching Storm by Greg Zaal. https://polyhaven.com/a/approaching_storm
+
+The game uses modified upper hemispheres with exposure, colour, cloud compositing and projection adjustments. The derived sky panoramas are also CC0 1.0.

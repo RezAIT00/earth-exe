@@ -1,0 +1,8 @@
+Evanston, Illinois
+City of Evanston Open Data, building footprints, type and number of stories
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+© OpenStreetMap contributors. See geo/LICENSE.txt for the database terms.
+The game aligns, simplifies and merges these sources. Roof profiles, home
+designs, gardens, shop signs and furnishings are fictional interpretations.
+Game districts are approximations. They are unsuitable for navigation or
+real emergency planning. No city endorsement is implied.

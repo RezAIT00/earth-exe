@@ -1,0 +1,56 @@
+﻿Outer skyline geographic databases
+
+OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors (ODbL 1.0)
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://openfreemap.org/
+https://openmaptiles.org/
+
+nyc.bin, chicago.bin, sf.bin, evanston.bin, nyc.coast, chicago.coast,
+sf.coast, evanston.coast
+and the separate fringe/evanston.bin fallback contain adapted OpenStreetMap
+data, provided under the Open Data Commons Open Database License 1.0.
+The coordinates, simplified footprints, materials, artificial details
+and estimated heights are for a simulation. No survey accuracy is implied.
+
+The skyline .bin files are little-endian OSK1 files. Each begins
+with the four ASCII bytes OSK1 and a uint32 count. Each record holds six
+uint8 fields for vertex count N, flags, random seed, afternoon and evening
+shadow height fractions (0 to 255), and sector. These are followed by
+signed int16 bottom and top heights, an optional pair of int16 roof
+offsets (flag 64), N pairs of int16 footprint coordinates, and optionally
+3*(N-2) uint8 roof triangle indices (flag 128). The low four bits of
+flags store the material. Bit 16 selects solids for low detail and bit
+32 marks rooftop equipment. Materials 13 and 14 use the encoded top
+as the eave height of a hip or gable roof on a rectangular outline.
+All coordinates are in quarter-metres, X
+east, Z south and height upward. Geographic origins in degrees are
+NYC 40.7095, -74.0113, Chicago 41.8860, -87.6260, SF 37.7925, -122.3989.
+Evanston 42.0352, -87.6748.
+
+The .coast files are little-endian OSC1 files. After
+the four-byte magic come uint32 triangle and tree counts. Each triangle
+has three vertices of int16 X, Y, Z in quarter-metres and uint8 R, G, B.
+Each tree has int16 X, Z in quarter-metres and four uint8 fields for
+radius and height in decimetres, variation seed and low-detail flag.
+The separate fallback file under fringe uses uncompressed little-endian
+int16 records of X, Z, width, depth, height in metres and yaw in milliradians.
+
+Evanston terrain, crown observations and tree locations in all four
+cities use adapted USDA NAIP public-domain photography.
+https://www.fpacbc.usda.gov/geospatial-services/customer-services
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+
+The canopy and spray atlases use the following CC0 scans.
+Leaf Set 016 and Leaf Set 027, Lennart Demes, ambientCG
+https://ambientcg.com/view?id=LeafSet016
+https://ambientcg.com/view?id=LeafSet027
+https://docs.ambientcg.com/license/
+Bark Willow 02, Charlotte Baglioni, Poly Haven
+https://polyhaven.com/a/bark_willow_02
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The script tools/outskirts/unpack.py converts these records to editable
+JSON with the Python standard library. See docs/credits-outskirts.txt
+in the source distribution for methodology and sources.

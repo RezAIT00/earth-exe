@@ -1,0 +1,183 @@
+// Reproducible paths for the actual game. Distances are metres, angles radians.
+// The camera is evaluated directly at each sample. No frames are interpolated.
+import shots from '../../src/core/skyline-shots.json' with {type:'json'}
+export const takes={
+  ...shots,
+  crossing:{
+    map:'g292223',duration:5.5,day:.52,
+    from:[233,21,179,119,.236,.846],to:[219,8,164,100,.339,1.08],
+    trigger:{at:.21,power:'boulder',spot:[235,3,176],strength:1},
+  },
+  canopywalk:{
+    map:'g1880252',duration:5.25,day:.22,
+    from:[774,24,228,179,.253,-.804],to:[772,20,229,142,.146,-.534],
+    trigger:{at:.81,power:'laser',spot:[772,28,229],strength:1.06},
+  },
+  conservatory:{
+    map:'g1880252',duration:5.8,day:.23,
+    from:[909,25,-32,280,.16,2.483],to:[880,23,-50,277,.117,2.735],
+    trigger:{at:.09,power:'meteor',spot:[855,34,-52],strength:.69},
+  },
+  cantilever:{
+    map:'g292223',duration:7.9,day:.9,
+    from:[-437,202,-496,306,.137,.47],to:[-451,111,-484,402,.225,.71],
+    trigger:{at:.41,power:'quake',spot:[-475.6,0,-468.4],strength:1.04},
+  },
+  basin:{
+    map:'g292223',duration:5.2,day:.49,
+    from:[83,32,151,343,.345,.997],to:[101,5,142,352,.262,.719],
+    trigger:{at:.26,power:'wave',spot:[78,0,148],strength:1.03},
+  },
+  shatter:{
+    map:'nyc',duration:2.66,day:1,
+    street:[-44.2,-22.82,-50.44,-23.58],from:[0.026,27,0.025,-0.038],to:[-0.024,32,0.04,-0.014],
+    trigger:{'at':0.33,'power':'shatter','spot':[-50.44,1.936,-23.58],'strength':1.48},
+  },
+  ignite:{
+    map:'nyc',duration:6.3,day:1,
+    street:[-37,-22,-50,-23.5],from:[0.067,53,0.06,-0.05],to:[0.254,64,0,0.05],
+    trigger:{'at':0,'power':'ignite','spot':[-50.44,1.936,-23.58],'strength':1.2},
+  },
+  geyser:{
+    map:'evanston',duration:3.6,day:0.95,
+    street:[-73,-448,-124,-456],from:[0.042,56,0.2,0.007],to:[0.445,65,0.17,-0.027],
+    trigger:{'at':0.3,'power':'geyser','spot':[-101,0,-450],'strength':1},
+  },
+  wrecking:{
+    map:'evanston',duration:4.65,day:0.97,
+    from:[151,17,-273,154,0.374,-1.48],to:[149,12,-267,114,0.323,-1.115],
+    trigger:{'at':0,'power':'wrecking','spot':[150,6.1,-272],'strength':1.39},
+  },
+  boulder:{
+    map:'evanston',duration:7.7,day:1,
+    from:[97,42,-248,296,0.272,-1.302],to:[586,72,-379,386,0.346,-0.485],
+    trigger:{'at':0,'power':'boulder','spot':[96,0,-245],'strength':1.28},
+  },
+  granite:{
+    map:'evanston',duration:5.7,day:0.99,
+    from:[78,45,-244,297,0.285,-1.04],to:[346,41,-374,252,0.224,-0.89],
+    trigger:{'at':0,'power':'boulder','spot':[96,0,-245],'strength':1.26},
+  },
+  laser:{
+    map:'evanston',duration:5.83,day:0.43,
+    from:[82,14,-254,148,0.219,-1.28],to:[447,29,-353,249,0.347,-0.917],
+    trigger:{'at':0.09,'power':'laser','spot':[74,6,-256],'strength':1.35},
+  },
+  beam:{
+    map:'chicago',duration:5.83,day:0.47,
+    from:[-94,130,-147,693,0.25,1.63],to:[-169,119,-116,607,0.28,1.742],
+    trigger:{'at':0.13,'power':'laser','spot':[35,104,-123],'strength':1.6},
+  },
+  sinkhole:{
+    map:'evanston',duration:10.8,day:1,
+    from:[154,7,-272,258,0.51,-1.29],to:[157,13,-275,216,0.873,-0.84],
+    trigger:{'at':0,'power':'sinkhole','spot':[153,0,-272],'strength':1.15},
+  },
+  hail:{
+    map:'chicago',duration:9.34,day:0.82,
+    from:[-75,61,-120,364,0.168,1.701],to:[-60,62,-119,280,0.172,1.476],
+    trigger:{'at':0,'power':'hail','spot':[-81,0,-135],'strength':1.39},
+  },
+  volcano:{
+    map:'chicago',duration:16.4,day:0.63,
+    from:[-96,162,-139,1174,0.177,1.652],to:[-114,265,-137,1416,0.13,1.798],
+    trigger:{'at':0,'power':'volcano','spot':[-115,0,-135],'strength':1.47},
+  },
+  twister:{
+    map:'chicago',duration:9,day:1,
+    from:[-92,118,-122,855,0.24,1.57],to:[-109,119,-124,786,0.23,1.71],
+    trigger:{'at':0,'power':'tornado','spot':[52,0,-90],'strength':1.41},
+  },
+  gravity:{
+    map:'chicago',duration:9.67,day:0.91,
+    from:[-97,112,-147,781,0.317,1.7],to:[-76,130,-138,712,0.46,1.894],
+    trigger:{'at':0,'power':'singularity','spot':[-76,65,-120],'strength':1.14},
+  },
+  faultline:{
+    map:'nyc',duration:7,day:1,
+    street:[-30,-29,-63,-10],from:[0.06,63,0.07,0],to:[0.21,53,0.03,0.04],
+    trigger:{'at':0.34,'power':'quake','spot':[-48,0,-18],'strength':1.29},
+  },
+  atomic:{
+    map:'nyc',duration:13,day:0.59,
+    from:[-26,148,-119,1320,0.264,1.51],to:[-76,365,-108,1564,0.175,1.39],
+    trigger:{'at':0,'power':'atomic','spot':[-129,0,-62],'strength':1.1},
+  },
+  harbour:{
+    map:'nyc',duration:6.17,day:0.87,
+    from:[735,41,538,1024,0.19,1.77],to:[735,145,538,1200,0.158,1.64],
+    trigger:{'at':0.29,'power':'atomic','spot':[735,0,538],'strength':0.77},
+  },
+  quakeWide:{
+    map:'sf',duration:7.56,day:0.9,
+    from:[0,118,0,641,0.242,0.1],to:[-24,90,-26,618,0.271,0.319],
+    trigger:{'at':0.2,'power':'quake','spot':[-28,0,-30],'strength':1.57},
+  },
+  pier:{
+    map:'nyc',duration:5.9,day:0.91,
+    from:[694,33,523,293,0.213,1.76],to:[711,78,552,453,0.198,1.5],
+    trigger:{'at':0,'power':'boulder','spot':[701,0,528],'strength':1.24},
+  },
+  canopy:{
+    map:'evanston',duration:7,day:1,
+    // Midpoint replicates the rejected drone view, including the sun angle.
+    from:[-787,7,511,159,.453,-1.325],to:[-675,5,475,71,.307,-1.155],
+  },
+  approach:{
+    map:'evanston',duration:6,day:1,
+    from:[74,10,-238,245,.377,-1.365],to:[169,6,-278,157,.254,-1.18],
+  },
+  front:{
+    map:'evanston',duration:6.4,day:1,
+    from:[134,10,-276,236,.35,-1.29],to:[121,11,-257,210,.31,-1.25],
+    trigger:{at:0,power:'wave',spot:[152.7,0,-271.875],strength:1.1},
+  },
+  impact:{
+    map:'evanston',duration:6.7,day:1,
+    from:[129,11,-264,218,.36,-1.25],to:[131,28,-271,292,.319,-1.48],
+    trigger:{at:.48,power:'meteor',spot:[152.7,0,-271.875],strength:1},
+  },
+  hudson:{
+    map:'nyc',duration:7.6,day:1,
+    from:[-481,24,-391,325,.305,-1.44],to:[-481,17,-362,279,.27,-1.323],
+    trigger:{at:0,power:'wave',spot:[-477,0,-375],strength:1},
+  },
+  streetfire:{
+    map:'nyc',duration:7.5,day:1,
+    street:[-30,-29,-47,-17],from:[.197,59,.09,.003],to:[.15,51,.02,.044],
+    trigger:{at:.63,power:'lightning',spot:[-46,5.4,-18],strength:.82},
+  },
+  skyline:{
+    map:'nyc',duration:8.6,day:1,
+    from:[-50,53,-42,464,.443,1.438],to:[-37,43,-29,440,.432,1.405],
+    trigger:{at:.07,power:'meteor',spot:[-24,0,-15],strength:1.09},
+  },
+  tower:{
+    map:'nyc',duration:8.6,day:1,
+    from:[-34,63,-35,344,.449,-.557],to:[-53,52,-53,293,.392,-.448],
+    trigger:{at:.07,power:'meteor',spot:[-24,0,-15],strength:1.09},
+  },
+  woods:{
+    map:'evanston',duration:4,day:1,
+    street:[403,195.82,391,203],from:[-.032,20.8,.61,-.061],to:[.03,20.8,.61,.029],
+  },
+  light:{
+    map:'evanston',duration:4,day:1,
+    street:[390,263,377,270],from:[.006,34.7,0,-.04],to:[.053,34.7,0,.05],
+  },
+}
+
+export function trace(key, fps, size, speed=1) {
+  if(!Object.hasOwn(takes,key))throw Error('Unknown take '+key)
+  if(![30,60].includes(fps)||![1,.5].includes(speed)||fps/speed>60)throw Error('Use a native 30 or 60 Hz sample')
+  const t=takes[key],dt=speed/fps
+  const count=Math.round(t.duration/dt)
+  const frames=Array.from({length:Math.min(count,size||count)},(_,id)=>{
+    const u=id/count
+    const pose=t.from.map((a,j)=>a+(t.to[j]-a)*u)
+    const time=Math.round(id*1e6/fps)
+    return {id,time,duration:Math.round((id+1)*1e6/fps)-time,pose,
+      event:t.trigger&&id===Math.round(t.trigger.at/dt)?t.trigger:undefined}
+  })
+  return {...t,key,fps,dt,frames}
+}

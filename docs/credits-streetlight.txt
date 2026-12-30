@@ -1,0 +1,54 @@
+EARTH.EXE — street lighting
+
+This module adds original procedural lighting. It ships no photographs,
+downloaded textures, extra maps, models, sound files or fonts. The road
+aggregate is a repeatable 256 × 256 noise field generated at runtime.
+
+Visual reference only
+
+Julian Lupyan, “View East on 44th Street at Night, 2025”, CC0 1.0.
+https://commons.wikimedia.org/wiki/File:View_East_on_44th_Street_at_Night,_2025.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The photograph informed the relative warmth, length and breakup of wet
+reflections in a street canyon. The game contains no copies or crops of it.
+
+Project data and artwork
+
+Lamp and signal sites come from the street layout generated for this city.
+The project maps adapt data © OpenStreetMap contributors, ODbL 1.0.
+See public/geo/LICENSE.txt and docs/geo.md for the sources and terms.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The streets, shops, traffic and crowds systems supply the existing scene
+geometry. This pass reads their live transforms and attributes. Original
+asset licenses and credits remain with the systems that supply those assets.
+
+Implementation notes
+
+The layout contains simulated fixture positions along the mapped streets.
+Colour temperature and retrofit patterns are artistic estimates. Pools,
+wet-surface highlights and light scattering use depth-tested instancing.
+The traffic system supplies the vehicle beams. This pass adds their reflected
+light and respects headlight damage, braking and emergency flashes.
+
+The lamp circuit uses the same accumulated damage and removal rule as the
+posts. The renderer can reuse a placement array on the streets group's
+userData.sites. Otherwise it rebuilds the same deterministic layout once
+when the district loads. The simulation clock drives all signal phases.
+
+At night, the aerial view uses two draws. Street level adds up to three
+draws for shop spill, atmospheric light and reflections. High quality also
+relights close tree, vehicle and pedestrian batches. This pass reuses the
+source vertex deformation and accepts fragments only at matching depth.
+The low and mobile tiers omit it. There are no new Three.js lights or
+shadow maps. Building footprint tests approximate reflected visibility.
+
+Focused checks
+
+node_modules/.bin/tsx --test tests/streetlight/system.test.ts
+
+Checks cover physical lamp placement, hit accumulation, reset, signal
+timing during pause, current storefront indices, occlusion, vehicle wear,
+bounded phone batches and ownership of shared geometry on disposal.

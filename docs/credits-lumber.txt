@@ -1,0 +1,11 @@
+Lumber and residential debris
+
+Raw Plank Wall by Dimitrios Savva, Poly Haven. CC0 1.0.
+https://polyhaven.com/a/raw_plank_wall
+https://polyhaven.com/license
+
+The local diffuse and OpenGL normal textures are WebP transcodes of the
+original 1K JPEGs. Source files and checksums are listed at
+https://api.polyhaven.com/files/raw_plank_wall
+
+All joinery, shards, contact masks and powder sprites are generated here.

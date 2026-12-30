@@ -1,0 +1,20 @@
+Evanston garden boundaries
+
+The grain atlas in public/boundaries/grain.webp combines cropped, resampled
+and tone-adjusted grayscale details from two CC0 diffuse texture scans.
+
+Wood Planks Grey by Rob Tuytel, Poly Haven
+https://polyhaven.com/a/wood_planks_grey
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_diff_1k.jpg
+
+Red Bricks 04 by Rob Tuytel, Poly Haven
+https://polyhaven.com/a/red_bricks_04
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_bricks_04/red_bricks_04_diff_1k.jpg
+
+Both scans are dedicated to the public domain under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+All lettering, ornamental details, gates, fences and mailboxes were made for
+this scene. Locations and house numbers are illustrative. Site placement uses
+the shared Evanston district map. See the district credits for its data sources.

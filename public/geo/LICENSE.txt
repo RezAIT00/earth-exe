@@ -1,0 +1,37 @@
+﻿Geographic database license
+
+nyc.json, chicago.json, sf.json, evanston.json and landmarks.json are adaptations of OpenStreetMap data.
+© OpenStreetMap contributors. Available under the Open Data Commons Open
+Database License (ODbL) 1.0. The data are provided in editable JSON.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The six skyline maps in this directory are also adaptations of
+OpenStreetMap data under ODbL 1.0, from OpenFreeMap vector tiles using
+the OpenMapTiles schema. Download the editable JSON files in Credits.
+Distances are local metres east and south
+of the latitude and longitude in each file. The optional fringe contains
+the surrounding terrain and a byte array of OSK1 background rooftops.
+The paired g*.webp ground images in fringe/ share these map sources.
+
+g2643743.json     London
+g2988507.json     Paris
+g1880252.json     Singapore
+g1796236.json     Shanghai
+g1850147.json     Tokyo
+g292223.json      Dubai
+
+Additional credits
+OpenFreeMap (vector tile hosting) https://openfreemap.org/
+© OpenMapTiles (tile schema) https://openmaptiles.org/
+OpenStreetMap via Overpass https://overpass-api.de/
+Wikidata (structured facts, CC0) https://www.wikidata.org/wiki/Wikidata:Copyright
+DataSF (roof statistics, PDDL) https://data.sf.gov/d/ynuv-fyni
+City of Evanston, Illinois, Open Data, building outlines and storey counts
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+The Evanston district combines these data with OSM. The game simplifies
+and aligns geometry, filters duplicates and estimates missing heights.
+
+Coordinates, footprints, heights, street widths, bridge flags, shorelines
+and land cover have been adapted for a simulation. Some values are estimated.
+See docs/geo.md in the source distribution for processing and provenance.

@@ -1,0 +1,32 @@
+{
+  "thames": {
+    "map":"g2643743", "place":"London", "duration":6.83, "day":0.29,
+    "from":[453,28,320,156,0.056,1.49], "to":[448,31,314,196,0.126,1.67],
+    "trigger":{"at":0.17,"power":"meteor","spot":[443.5,35,314.8],"strength":0.68}
+  },
+  "lattice": {
+    "map":"g2988507", "place":"Paris", "duration":4.3, "day":0.086,
+    "from":[44,198,-47,546,0.071,-1.4], "to":[51,273,-38,301,0.11,-1.04],
+    "trigger":{"at":0.61,"power":"lightning","spot":[37,326,-29],"strength":1.52}
+  },
+  "esplanade": {
+    "map":"g1880252", "place":"Singapore", "duration":7.6, "day":0.79,
+    "from":[296,86,-57,504,0.19,-1.56], "to":[285,67,-95,405,0.235,-1.25],
+    "trigger":{"at":0.07,"power":"wave","spot":[287,0,-132],"strength":1.29}
+  },
+  "vortex": {
+    "map":"g1796236", "place":"Shanghai", "duration":9.97, "day":0.895,
+    "from":[103,296,-57,985,0.273,-1.033], "to":[128,242,-62,605,0.124,-1.71],
+    "trigger":{"at":0.15,"power":"singularity","spot":[118,175,-84],"strength":1.32}
+  },
+  "shinjuku": {
+    "map":"g1850147", "place":"Tokyo", "duration":7.43, "day":0.65,
+    "from":[19,139,-30,335,0.17,-1.241], "to":[-3,70,-2,297,0.141,-1.57],
+    "trigger":{"at":0.43,"power":"quake","spot":[-17,0,-25],"strength":1.45}
+  },
+  "pinnacle": {
+    "map":"g292223", "place":"Dubai", "duration":6.3, "day":0.13,
+    "from":[-96,407,-52,1144,0.092,1.264], "to":[-91,368,-52,1237,0.244,1.13],
+    "trigger":{"at":0.6,"power":"atomic","spot":[-62,10,25],"strength":1.17}
+  }
+}

@@ -1,0 +1,18 @@
+EARTH.EXE storm effects
+
+All storm geometry, noise, shaders and animation are generated locally.
+The storm renderer ships no photographs, textures or other external assets.
+
+Visual references consulted for the shape of the condensation funnel,
+its attachment to the cloud base and lightning channel structure
+
+NOAA National Severe Storms Laboratory, Severe Weather 101, Tornadoes
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/img/funnel-800.jpg
+
+El Reno / Union City supercell, Brian and Steve Koch, via NOAA NSSL
+https://www.nssl.noaa.gov/education/svrwx101/tornadoes/img/ElRenoUnionCity_supercell_annotated.jpg
+
+NOAA National Severe Storms Laboratory, Severe Weather 101, Lightning
+https://www.nssl.noaa.gov/education/svrwx101/lightning/
+https://www.nssl.noaa.gov/education/svrwx101/lightning/img/wikicommons_Atlanta_Lightning_Strike_edit1.jpg

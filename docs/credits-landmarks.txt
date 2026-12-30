@@ -1,0 +1,60 @@
+Landmark architecture and optical materials
+
+The procedural models, decorative metalwork, glass shaders and signage are
+original work. The second rendering pass incorporates the following image
+sources. This list supersedes the first-pass statement about textures in
+docs/landmarks.md.
+
+public/landmarks/surface.webp
+
+Poly Haven publishes these three source textures under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+R   Granite Tile 04 by Amal Kumar
+    https://polyhaven.com/a/granite_tile_04
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile_04/granite_tile_04_diff_1k.jpg
+
+G   Plastered Stone Wall by Rob Tuytel
+    https://polyhaven.com/a/plastered_stone_wall
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_stone_wall/plastered_stone_wall_diff_1k.jpg
+
+B   Green Metal Rust by Rob Tuytel
+    https://polyhaven.com/a/green_metal_rust
+    https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_diff_1k.jpg
+
+tools/landmarks/surface.mjs converts the diffuse maps to 512-pixel grayscale
+fields with matched contrast. It packs the fields into a single local WebP.
+The shaders use the three channels for grain, water staining and oxidation.
+The district facade atlas in public/materials/panels-256.webp and
+public/materials/panels-512.webp is shared with the project. The runtime
+does not contact an external image service.
+
+Reference data
+
+Footprints, positions, street angles and reflected building boundaries use
+the project's district extract. Map data © OpenStreetMap contributors,
+available under the Open Data Commons Open Database License 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+docs/landmarks.md records the individual map features and dimensional
+references. The following architectural references informed the new detail.
+
+One World Trade Center facade, entrances and podium
+https://www.som.com/projects/one-world-trade-center/
+
+3 World Trade Center lobby, terraces, setbacks and trusses
+https://wtcprod.panynj.gov/en/local/learn-about-wtc/3-world-trade-center.html
+https://rshp.com/projects/office/3-world-trade-center/
+https://worldstainless.org/wp-content/uploads/2025/02/3_World_Trade_Center.pdf
+
+Woolworth Building street elevations and Gothic crown
+https://s-media.nyc.gov/agencies/lpc/lp/1273.pdf
+
+40 Wall Street entrance, setbacks and roof
+https://architecturaltrust.org/wp-content/uploads/2013/06/Report_NR_Wall_Street.pdf
+
+Small details such as door hardware, light placement, rooftop furnishings
+and plant layouts are artistic approximations. Reference photographs and
+architectural documents are not distributed with the game.

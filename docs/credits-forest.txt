@@ -1,0 +1,38 @@
+TREE CANOPIES AND THE LAKEFRONT TRAIL
+Models and material scans from Poly Haven, released under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+The game adapts the source geometry, textures and leaf silhouettes for real-time WebGL.
+The trail and woodland are fictional landscaping on a mapped park site.
+
+Vegetation, timber and stones
+Jacaranda Tree by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/jacaranda_tree
+Tree Small 02 by Rico Cilliers. https://polyhaven.com/a/tree_small_02
+Island Tree 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/island_tree_01
+Island Tree 02 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/island_tree_02
+Grass Medium 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/grass_medium_01
+Grass Medium 02 by Rico Cilliers. https://polyhaven.com/a/grass_medium_02
+Dandelion 01 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/dandelion_01
+Fern 02 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/fern_02
+Flower Gazania by James Ray Cock, Jenelle van Heerden. https://polyhaven.com/a/flower_gazania
+Rock Moss Set 01 by Kless Gyzen. https://polyhaven.com/a/rock_moss_set_01
+Rock Moss Set 02 by Kless Gyzen. https://polyhaven.com/a/rock_moss_set_02
+Moss 01 by Rob Tuytel. https://polyhaven.com/a/moss_01
+Tree Stump 02 by Rob Tuytel. https://polyhaven.com/a/tree_stump_02
+Dead Tree Trunk by Rob Tuytel. https://polyhaven.com/a/dead_tree_trunk
+Shrub 04 by Rico Cilliers. https://polyhaven.com/a/shrub_04
+Pine Roots by Rob Tuytel. https://polyhaven.com/a/pine_roots
+Shrub 03 by Rico Cilliers. https://polyhaven.com/a/shrub_03
+Nettle Plant by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/nettle_plant
+Flower Ursinia by Jenelle van Heerden, Rico Cilliers. https://polyhaven.com/a/flower_ursinia
+Shrub 02 by Rico Cilliers. https://polyhaven.com/a/shrub_02
+
+Ground and bark
+Forest Ground 04 by Rob Tuytel, Rico Cilliers. https://polyhaven.com/a/forest_ground_04
+Leafy Grass by Charlotte Baglioni. https://polyhaven.com/a/leafy_grass
+Forest Leaves 03 by Rob Tuytel, Dimitrios Savva. https://polyhaven.com/a/forest_leaves_03
+Sparse Grass by Amal Kumar. https://polyhaven.com/a/sparse_grass
+Bark Brown 02 by Rob Tuytel. https://polyhaven.com/a/bark_brown_02
+Jolcham Oak Bark 01 by Charlotte Baglioni. https://polyhaven.com/a/jolcham_oak_bark_01
+Tree Bark 03 by Rob Tuytel. https://polyhaven.com/a/tree_bark_03
+Mossy Rock by Rob Tuytel. https://polyhaven.com/a/mossy_rock

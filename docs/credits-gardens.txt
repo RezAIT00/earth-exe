@@ -1,0 +1,61 @@
+Private gardens of Evanston
+
+Powered by Poly Haven
+https://polyhaven.com/license
+The original image assets below are released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Wood Chip Path by Dimitrios Savva
+https://polyhaven.com/a/wood_chip_path
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_chip_path/wood_chip_path_diff_1k.jpg
+A cropped, scaled and sharpened region of the diffuse scan covers the planted beds.
+
+Sandstone Blocks 05 by Rob Tuytel
+https://polyhaven.com/a/sandstone_blocks_05
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_diff_1k.jpg
+One split-face stone was isolated for the masonry edging and small pebbles.
+
+The leaf and flower source cutouts in public/botany/beds.webp also appear
+in the garden atlas. See docs/credits-botany.txt for raw file URLs.
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+Periwinkle Plant by Amal Kumar
+https://polyhaven.com/a/periwinkle_plant
+Grass Medium 01 by Rob Tuytel and Rico Cilliers
+https://polyhaven.com/a/grass_medium_01
+
+The garden atlas reuses the shrub sprays and grass seed heads. It also
+includes new variegated leaves, climbing foliage, lily petals and clusters
+of small flowers synthesized using these cutouts and procedural detail.
+The plant, trellis and masonry meshes are original geometry generated in
+the project. Plant selection and positions are illustrative.
+
+Use tsx tools/gardens/atlas.ts to regenerate public/gardens/cultivars.webp.
+Then run tsx tools/gardens/shoots.ts to rebuild the runtime texture at
+src/systems/gardens/shoots.webp and tangent detail at
+src/systems/gardens/relief.webp. The first run caches the woodland scans
+under artifacts/foliageD/gardens/scans. Later runs can work offline.
+
+The four shrub families use newly generated individual twigs, branch
+sprays, and plan and elevation views. Deciduous foliage reuses the leaf
+masks and veins from Shrub 01 and Periwinkle Plant listed above. Needle
+shapes, woody stems, crown profiles and all arrangements are procedural.
+The additional low ground cover and the associated geometry are original.
+
+Fern 02 by Rico Cilliers (modeling) and Rob Tuytel (scanning)
+https://polyhaven.com/a/fern_02
+Shrub 01 by Rico Cilliers
+https://polyhaven.com/a/shrub_01
+The source maps used by tools/gardens/woodland.ts are CC0 1.0.
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_alpha_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_nor_gl_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_arm_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_diff_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_alpha_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_nor_gl_2k.jpg
+https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_01/shrub_01_arm_2k.jpg
+The tool crops three fronds, two leaves and a wood strip, adjusts
+color, applies occlusion and combines the normal and roughness maps.
+The curved rosettes, branching saplings and foliage color variation
+are generated here. The source 3D models are not redistributed.

@@ -1,0 +1,85 @@
+Evanston residential canopy
+
+Poly Haven scans, CC0 1.0 Universal
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Trident Maple Bark, Charlotte Baglioni
+https://polyhaven.com/a/trident_maple_bark
+
+Bark Willow 02, Charlotte Baglioni
+https://polyhaven.com/a/bark_willow_02
+
+Jolcham Oak Bark 01, Charlotte Baglioni
+https://polyhaven.com/a/jolcham_oak_bark_01
+
+Sakura Bark, Charlotte Baglioni
+https://polyhaven.com/a/sakura_bark
+
+Moss Wood, Rob Tuytel
+https://polyhaven.com/a/moss_wood
+
+Wood Chip Path, Dimitrios Savva
+https://polyhaven.com/a/wood_chip_path
+
+The close bark sheets use 2K JPEG scans. The mature maple combines
+the trident maple colour with the willow's deep furrows. The broad oak
+uses the Jolcham oak scan and the flowering tree uses Sakura Bark.
+Diffuse colour and the occlusion channel of the ARM map form bark.webp.
+The red and blue channels of relief.webp hold the OpenGL normal's X and
+Y components and green stores the displacement scan. The shader samples
+it for vertex displacement in both the visible and shadow passes, and for
+parallax and shading of grooves between the rings.
+
+Moss Wood's 1K diffuse map supplies a mirrored crop from inside one
+board for moss.webp. Wood Chip Path's 1K diffuse and ambient occlusion
+maps supply mulch.webp.
+
+ambientCG scans by Lennart Demes, CC0 1.0 Universal
+https://docs.ambientcg.com/license/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Leaf Set 027
+https://ambientcg.com/view?id=LeafSet027
+https://ambientcg.com/get?file=LeafSet027_1K-JPG.zip
+
+Leaf Set 016
+https://ambientcg.com/view?id=LeafSet016
+https://ambientcg.com/get?file=LeafSet016_1K-JPG.zip
+
+The offline atlas builder uses color, opacity and OpenGL normals from
+these scans. It recolors maple and oak leaves for summer, grades their
+lighting individually and places them on procedural twigs. Cherry flowers
+are original drawings. The five columns of shoots.webp contain individual
+leaves or flowers and increasingly dense shoots, in three species rows.
+The matching blades.webp stores the rotated normal components of each
+blade, including the scanned veins, and a derived light transmission mask.
+
+The six boughs in boughs.webp reuse the scanned and drawn silhouettes
+from shoots.webp. Each branch is a depth-tested projection of a procedural
+3D leaf arrangement with sky visibility estimated through a voxel grid.
+Red and blue encode the local direction of the leaf clusters, green stores
+shaded blade brightness, and alpha stores supersampled coverage. The shader
+uses these data to light the clusters in the scene. No reference footage or
+commercial tree models are embedded.
+
+Rebuild from the repository root using the local TypeScript runner, in order.
+tsx tools/canopy/atlas.ts
+tsx tools/canopy/boughs.ts
+
+For a comparison build, append --proof to both commands. The seven maps
+will be written to artifacts/foliageD/canopy/textures/out/ and the bough
+builder will read shoots.webp from the same directory.
+
+US Department of Agriculture, National Agriculture Imagery Program
+Public domain United States aerial imagery, via the NAIP Plus ImageServer
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+The cover.json grid stores a 4-bit vegetation estimate per 10 m cell
+derived from the Evanston orthophoto. It contains no source imagery.
+
+Planting uses the shared district geometry at runtime, including data
+from © OpenStreetMap contributors (ODbL 1.0) and City of Evanston Open
+Data. See public/geo/LICENSE.txt for district attribution and terms.
+https://www.openstreetmap.org/copyright
+https://maps.cityofevanston.org/arcgis/rest/services/OpenData/ArcGISOpenData/MapServer/5
+

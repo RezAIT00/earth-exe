@@ -1,0 +1,11 @@
+Evanston overhead utilities
+
+Rough Wood by Rob Tuytel, Poly Haven. CC0 1.0 Universal.
+https://polyhaven.com/a/rough_wood
+https://polyhaven.com/license
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg
+
+The 1K color and OpenGL normal scans were resampled to 768 px and compressed as local WebP textures.
+Pole assemblies, cable curves, insulators, transformers, hardware and birds are original procedural geometry.
+The routes are generated scenery inferred from the district road and home layout. They are not an infrastructure survey.

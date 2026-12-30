@@ -1,0 +1,179 @@
+﻿Outer skyline geographic databases
+
+OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors (ODbL 1.0)
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+https://openfreemap.org/
+https://openmaptiles.org/
+
+The nyc, chicago, sf and evanston skyline files and shoreline data
+contain adapted OpenStreetMap data under Open Database License 1.0.
+The coordinates, simplified footprints, materials, artificial details
+and estimated heights are for a simulation. No survey accuracy is implied.
+
+Sources and method
+
+OpenFreeMap planet vector tiles, release 20261227_080001_pt, building,
+water and transportation layers. Tile hosting terms and tile schema
+https://openfreemap.org/tos/
+https://tiles.openfreemap.org/planet
+https://openmaptiles.org/docs/schema/#building
+https://openmaptiles.org/docs/schema/#water
+https://openmaptiles.org/docs/schema/#transportation
+
+The building extract uses 38 New York, 25 Chicago, 18 San Francisco
+and 35 Evanston tiles at zoom 14. Twelve zoom 12 tiles cover the
+full Evanston terrain, with the zoom 14 shore taking precedence.
+It reuses the playable district's cached files when present. Other tiles
+are fetched sequentially and cached by release. No runtime tile requests
+are made. The snapshot endpoint can age out. Preserve the cache to
+reproduce the snapshot or update the release in extract.mjs and hydro.mjs for
+a fresh extract after checking the provider's current TileJSON.
+
+The project distributes the four adapted databases and their binary
+format notice in public/outskirts. Retain the ODbL credit in the game
+credits and make the data files accessible with the distributed game.
+
+Source properties include geometry, render_height, render_min_height,
+colour and hide_3d. The bake discards the central district, unions
+overlapping buffered fragments, groups neighboring low lots into street
+walls and keeps individual high-rise setbacks. OpenMapTiles' generic
+5-metre buildings are assigned plausible low-rise heights. The footprint
+outline is simplified and courtyards are filled. Some unsupported upper
+tiers extend to a nearby retained podium or to ground. Bay and Manhattan
+Bridge piers are omitted where the bridge system provides trusses.
+
+The Empire State Building's crown is interpreted from OSM setbacks and
+mast heights. Additional thin antenna and leg silhouettes use the mapped
+tower locations. Selected published dimensions for those refinements
+come from the following building records. Mast widths are exaggerated
+slightly to preserve visibility when projected below one pixel.
+Chrysler Building, 318.9 m
+https://www.skyscrapercenter.com/building/id/422
+One Vanderbilt, 427 m
+https://www.skyscrapercenter.com/building/one-vanderbilt-place/15833
+Sutro Tower, 977 ft above its foundation, three legs
+https://www.sutrotower.com/about
+The Sutro hill follows the simulation's approximate terrain. The scene
+does not reproduce the mountain's surveyed absolute elevation.
+
+Evanston, outer tree cover and the New Jersey waterfront
+
+USDA National Agriculture Imagery Program (NAIP) orthophotography.
+The USDA identifies the imagery as public domain.
+https://www.fpacbc.usda.gov/geospatial-services/customer-services
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+
+NAIP imagery was sampled in EPSG:3857 at the district scale. The Evanston
+base covers 16.4 km square at 4096 pixels. A 4.28 km square survey
+strip leaves the playable district clear. The high tier uses 2560 pixels
+per side, with a 1664-pixel derivative on low. Both include the same
+afternoon contact shadows projected from the crown voxels. Those ground
+shadows are static approximations. Leaf lighting follows the scene sun.
+The bake adjusts colour and adds water cutouts, simulated shadows and
+mapped road verges. Lake Michigan continues to the eastern horizon.
+Rooftop and garden pools do not cut through the ground. The separate
+fringe/evanston.bin fallback consists of dry, street-aligned boxes
+fitted to local parcels. It is used if the pitched skyline is unavailable.
+
+Outer house heights, hip and gable roof types and chimney details are
+estimates, using available render heights, parcel sizes and proportions.
+The 9,707 pitched roofs use real footprint orientations. Atmospheric
+haze, lit rooms, glass reflections and directional occlusion are generated
+locally. Green contrast, local variation and brightness in each city's
+NAIP survey guide approximate background tree placement. A deterministic
+Poisson disk pass favours textured clusters near the playable district
+and tapers density into the distance. The bake excludes building solids
+and the terrain water mask, adding vector checks for Evanston street
+pavement and for the Evanston and New Jersey waterfronts. Individual
+trees, heights, species and branches are estimates. San Francisco trunk
+elevations use the triangles of the simulation's sloping terrain.
+
+Foliage art and scans
+
+The artwork uses CC0 scans from the central canopy source cache.
+Leaf Set 016 and Leaf Set 027, Lennart Demes, ambientCG
+https://ambientcg.com/view?id=LeafSet016
+https://ambientcg.com/view?id=LeafSet027
+https://docs.ambientcg.com/license/
+Bark Willow 02, Charlotte Baglioni, Poly Haven
+https://polyhaven.com/a/bark_willow_02
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+An additional 4096-pixel NAIP observation across 2.22 km of Evanston
+provides the eight canopy patches. The bake selects irregular areas
+of leafy cover with high local contrast. Their brightness and green
+variation influence the size and shade of individual branches. The
+offline renderer grows forked limbs and places 21,151 to 31,272 scanned
+leaf impressions per model using opacity, colour and normal samples.
+Bark tone and relief use the willow scan. An intermediate voxel grid
+estimates occlusion. Neither leaves nor trunks are surveyed 3D models.
+
+The resulting 2560 by 1280 canopy.webp stores 25 views of each of eight
+crowns, rasterized with 3 by 3 subpixel samples. Red and green store the
+projected normal, blue records brightness and alpha records coverage.
+The renderer continuously blends three directions on a hemisphere and
+reprojects them onto a curved crown. Thin tapered stems connect the
+volume to the ground. For nearby trees sprays.webp and tips.ts add
+individual leaf clusters at the three-dimensional ends of the modeled
+branches. A spatial index limits this pass to nearby 128-metre cells
+inside the view. The separate temporary wood.bin file stays
+in the offline cache. No external data requests are needed at runtime.
+
+In New Jersey, the same imagery guides quay colours and canopy placement.
+Zoom 14 water polygons define raised shore edges, retaining walls and
+piers. Narrow waterfront sheds have added support aprons. These changes
+do not modify the playable Manhattan district or its aerial image.
+No reference video, proprietary game artwork or audio is included.
+
+Reproduction from project root
+
+The project dependencies include @mapbox/vector-tile, pbf, sharp and
+@napi-rs/canvas.
+Baking used Python 3.11 with Shapely 2.1.2, NumPy 2.4.6 and Pillow 12.2.0.
+
+node tools/outskirts/extract.mjs
+python tools/outskirts/bake.py
+node tools/outskirts/extract.mjs evanston
+node tools/outskirts/hydro.mjs
+python tools/outskirts/evanston.py
+node tools/outskirts/terrain.mjs --jersey
+node tools/outskirts/surveys.mjs
+python tools/outskirts/coast.py
+node --import tsx --input-type=module -e "import {prepare} from './tools/canopy/sources.ts'; await prepare()"
+node tools/outskirts/canopy.mjs
+node tools/outskirts/near-ground.mjs
+python tools/outskirts/unpack.py
+python tests/outskirts/validate.py
+node --import tsx --test tests/outskirts/skyline.test.ts
+
+For Evanston alone, begin at extract.mjs evanston, pass evanston to
+hydro.mjs, surveys.mjs and coast.py, and omit --jersey. Tile extraction,
+hydrography and aerial samples use the network only for an uncached
+source. The shared scan preparation command reuses the assets listed
+in docs/credits-canopy.txt. The three other cities use the existing
+public/fringe ground masks. The optional unpack command writes editable
+JSON under artifacts/outskirts.
+The binary format is documented in public/outskirts/LICENSE.txt.
+
+Current snapshot
+City      Volumes  Rooftop details   High tris  Low tris   File bytes
+NYC        19,880            3,570     260,963   104,000      708,351
+Chicago     9,922            1,952     125,896   103,999      340,249
+SF         11,939            2,412     149,462   103,994      403,819
+Evanston   13,201              436     202,782    78,998      430,712
+
+Volume counts include setbacks and mechanical equipment as separate
+solids. Triangle counts are upper bounds before per-sector culling
+and exclude shoreline and foliage. Each crown uses four triangles,
+including its stem. Additional nearby shoots use a single point batch.
+
+City       Bank tris   High crowns   Low crowns
+NYC            3,275         8,400        3,360
+Chicago            0        11,200        4,480
+SF                 0         9,400        3,760
+Evanston       6,767        24,000        9,600
+
+The outer skyline is static scenery. These solids have no collision,
+destruction targets, street entrances or independent simulation state.

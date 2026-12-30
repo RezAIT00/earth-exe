@@ -1,0 +1,140 @@
+Evanston residential finishes
+
+The source textures and HDR panoramas are Poly Haven assets, released
+under the CC0 1.0 Universal public domain dedication. Attribution is
+optional. These assets may be modified and redistributed, including
+commercially. The original contributors are credited below.
+
+Poly Haven license   https://polyhaven.com/license
+CC0 1.0 Universal    https://creativecommons.org/publicdomain/zero/1.0/
+Texture metadata     https://api.polyhaven.com/assets?t=textures
+Panorama metadata    https://api.polyhaven.com/assets?t=hdris
+
+The game ships derived WebP sheets only. The offline bake uses diffuse,
+OpenGL normal, ambient occlusion and roughness data from the 1K JPEG
+textures and exposure-adjusted 1K HDR panoramas. The roofing tabs,
+shake courses, clay and mortar masks, foundation staining, weather and
+procedural shaders are original work for this scene. No image or video
+from the visual brief is embedded.
+
+FINISHES AND RELIEF
+public/homeshader/finishes.webp and public/homeshader/relief.webp
+The pine contributes to both the timber and cedar-shake layers.
+Clean Asphalt supplies the mineral grain in the shingle layer.
+
+Coated Pine — Charlotte Baglioni (Scanning), Rico Cilliers (Processing)
+https://polyhaven.com/a/coated_pine
+
+Weathered Plank Siding — Dimitrios Savva (All)
+https://polyhaven.com/a/weathered_plank_siding
+
+Red Brick 03 — Rob Tuytel (All)
+https://polyhaven.com/a/red_brick_03
+
+Stone Brick Wall 001 — Dimitrios Savva (Photography), Rico Cilliers (Processing)
+https://polyhaven.com/a/stone_brick_wall_001
+
+White Stucco 02 — Dimitrios Savva (All)
+https://polyhaven.com/a/white_stucco_02
+
+Concrete Wall 004 — Dario Barresi (Processing), Charlotte Baglioni (Photography)
+https://polyhaven.com/a/concrete_wall_004
+
+Clean Asphalt — Dimitrios Savva (All)
+https://polyhaven.com/a/clean_asphalt
+
+White Planks Clean — Rob Tuytel (All)
+https://polyhaven.com/a/white_planks_clean
+
+Concrete Debris — Amal Kumar
+https://polyhaven.com/a/concrete_debris
+The final relief layer isolates dust and terracotta chips from the
+project's local concrete_debris-diff.webp. The two preceding layers
+contain original procedural masks for broad fading, narrow runoff trails
+and variation in the clay or mineral granules.
+
+Rubble — Amal Kumar
+https://polyhaven.com/a/rubble
+The broken finish also samples the shared rubble-diff.webp and
+rubble-nor.webp at runtime. See docs/credits-debris.txt.
+
+ROOMS AND REFLECTIONS
+public/homeshader/views.webp
+
+Kiara Interior — Greg Zaal (All)
+https://polyhaven.com/a/kiara_interior
+
+Lythwood Lounge — Greg Zaal (All)
+https://polyhaven.com/a/lythwood_lounge
+
+Reading Room — Greg Zaal (All)
+https://polyhaven.com/a/reading_room
+
+Lythwood Room — Greg Zaal (All)
+https://polyhaven.com/a/lythwood_room
+
+Greenwich Park 02 — Andreas Mischok (All)
+https://polyhaven.com/a/greenwich_park_02
+
+Suburban Garden — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/suburban_garden
+
+Rebuild source URL patterns used in tools/homeshader/bake.mjs
+Use the identifier after /a/ in each asset link.
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{id}/{id}_{map}_1k.jpg
+The three map suffixes are diff, nor_gl and arm.
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/{id}_1k.hdr
+
+OTHER SCANS AND PANORAMAS REVIEWED
+These CC0 candidates are excluded from the shipped textures.
+
+Bitumen — Rob Tuytel (All)
+https://polyhaven.com/a/bitumen
+
+Brick Wall 02 — Dimitrios Savva (All)
+https://polyhaven.com/a/brick_wall_02
+
+Brown Planks 07 — Rob Tuytel (All)
+https://polyhaven.com/a/brown_planks_07
+
+Exterior Wall Cladding 02 — Charlotte Baglioni (All)
+https://polyhaven.com/a/exterior_wall_cladding_02
+
+Red Bricks 04 — Rob Tuytel (All)
+https://polyhaven.com/a/red_bricks_04
+
+Stacked Stone Wall — Dimitrios Savva (All)
+https://polyhaven.com/a/stacked_stone_wall
+
+Stone Wall 02 — Dario Barresi (Processing), Charlotte Baglioni (Photography)
+https://polyhaven.com/a/stone_wall_02
+
+Stone Wall 03 — eye-candy.xyz (All)
+https://polyhaven.com/a/stone_wall_03
+
+White Plaster Rough 02 — Rob Tuytel (All)
+https://polyhaven.com/a/white_plaster_rough_02
+
+Cayley Interior — Greg Zaal (All)
+https://polyhaven.com/a/cayley_interior
+
+Garden Nook — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/garden_nook
+
+J&E Gray Park — Greg Zaal (All)
+https://polyhaven.com/a/je_gray_park
+
+Park Parking — Andreas Mischok (All)
+https://polyhaven.com/a/park_parking
+
+Residential Garden — Greg Zaal (All), Rico Cilliers (Backplates)
+https://polyhaven.com/a/residential_garden
+
+Sunny Rose Garden — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/sunny_rose_garden
+
+Tree Lined Driveway — Dimitrios Savva (Photography), Jarod Guest (Processing)
+https://polyhaven.com/a/tree_lined_driveway
+
+Wooden Lounge — Greg Zaal (All)
+https://polyhaven.com/a/wooden_lounge

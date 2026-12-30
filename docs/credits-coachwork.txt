@@ -1,0 +1,21 @@
+CLOSE-UP PASSENGER VEHICLES
+Base meshes and ambient occlusion maps by tevy. Each source is a version 1
+LOD0 glTF model dedicated to the public domain under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Family Sedan (sedan and taxi)
+https://tevy.dev/models/family-sedan
+https://tevy.dev/models/family-sedan/v1/lod0.glb
+
+Mid-Size SUV (SUV and patrol)
+https://tevy.dev/models/suv
+https://tevy.dev/models/suv/v1/lod0.glb
+
+Five-Door Hatchback (compact)
+https://tevy.dev/models/hatchback
+https://tevy.dev/models/hatchback/v1/lod0.glb
+
+Earth.exe adaptations include curved body profiles, wheel arches and trim,
+layered lights and grilles, service liveries, regional license plates,
+clearcoat, material remapping and a vertex bake of ambient occlusion.
+The vehicle assemblies are simplified and packed for instanced rendering.

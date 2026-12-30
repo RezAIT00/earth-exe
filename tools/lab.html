@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/ui/earth.svg"><title>Earth.exe • visual QA</title>
+<style>*{margin:0}canvas{display:block;width:100vw;height:100dvh;touch-action:none}</style><body><canvas tabindex="0"></canvas><script type="module">
+import * as T from 'three'
+import {World} from '../src/core/world'
+import {offline,loadMap,Gazetteer} from '../src/core/catalog'
+import createGlobe from '../src/systems/globe'
+const params=new URLSearchParams(location.search)
+const flag=(key)=>params.get(key)==='1'
+const tier=flag('low')?'low':'high'
+const id=params.get('m')||'nyc',canvas=document.querySelector('canvas')
+const renderer=new T.WebGLRenderer({canvas,powerPreference:'high-performance',antialias:false,alpha:false,preserveDrawingBuffer:true})
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.outputColorSpace=T.SRGBColorSpace
+renderer.setSize(innerWidth,innerHeight,false)
+renderer.info.autoReset=false
+const gl=renderer.getContext(),dbg=gl.getExtension('WEBGL_debug_renderer_info')
+console.log('GL',dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'webgl2')
+const ac=new AbortController()
+if(flag('globe')) {
+  const globe=createGlobe(renderer,canvas,tier)
+  await globe.ready
+  globe.focus(40.7095,-74.0113,true)
+  for(let i=0;i<4;i++)globe.render(.09)
+  window.globe=globe;window.ready=true
+}else{
+  let pick=offline(id)
+  if(!pick){
+    const gaz=new Gazetteer()
+    await gaz.load()
+    pick=gaz.find(id)[0]
+    if(!pick)throw Error('Unknown location '+id)
+  }
+  const map=await loadMap(pick,ac.signal)
+  const start=performance.now()
+  const w=await World.create({renderer,map,tier,mobile:tier==='low',signal:ac.signal,progress:(n,l)=>console.log(n,l,Math.round(performance.now()-start))})
+  console.log('TIMING',JSON.stringify(w.timings))
+  w.configure({volume:0,muted:true,motion:true,sensitivity:1,speed:1,day:+(params.get('day')??1),post:!flag('direct')},true)
+  w.listen(true)
+  window.w=w;window.T=T
+  window.draw=(dt=1/60)=>{renderer.info.reset();w.update(dt,false);w.render()}
+  window.advance=(n,interval=1/30)=>{for(let i=0;i<n;i++)w.update(interval,false);window.draw(0)}
+  window.stats=()=>({city:id,sec:w.frame.time,cam:w.camera.position.toArray(),info:{...renderer.info.render},gpu:{...renderer.info.memory},stat:w.report})
+  for(let i=0;i<8;i++)window.draw(.065)
+  await new Promise(r=>setTimeout(r,700))
+  window.draw(.015)
+  window.ready=true
+}
+</script></body></html>

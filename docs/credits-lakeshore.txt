@@ -1,0 +1,33 @@
+Lake Michigan shoreline materials for Evanston
+
+Poly Haven released all four texture sets under CC0 1.0 Universal.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Sand 03 by Charlotte Baglioni
+https://polyhaven.com/a/sand_03
+2K diffuse and OpenGL normal maps resized to 1536 square and encoded as
+lakeshore/beach.webp and lakeshore/beach-normal.webp.
+
+Coast Sand 01 by Rob Tuytel
+https://polyhaven.com/a/coast_sand_01
+1K diffuse and OpenGL normal maps encoded as lakeshore/shingle.webp and
+lakeshore/shingle-normal.webp.
+
+Rock Face 03 photographed by Dario Barresi and processed by Rico Cilliers
+https://polyhaven.com/a/rock_face_03
+1K diffuse and OpenGL normal maps encoded as lakeshore/stone.webp and
+lakeshore/stone-normal.webp.
+
+Weathered Planks photographed by Dimitrios Savva and processed by Dario Barresi
+https://polyhaven.com/a/weathered_planks
+1K diffuse and OpenGL normal maps encoded as lakeshore/drift.webp and
+lakeshore/drift-normal.webp.
+
+Shoreline and sand outlines use the district's existing map data.
+© OpenStreetMap contributors, ODbL 1.0
+https://www.openstreetmap.org/copyright
+
+Beach furniture, signs, vegetation, shore structures, stones and swash effects
+were created for this game. No imagery from the reference video or the
+district survey photograph is included in these shoreline assets.

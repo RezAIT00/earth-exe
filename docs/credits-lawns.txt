@@ -1,0 +1,26 @@
+EVANSTON LAWNS, PRIVATE WALKS AND COMMERCIAL FORECOURTS
+
+Poly Haven material scans, CC0 1.0
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Leafy Grass by Charlotte Baglioni
+https://polyhaven.com/a/leafy_grass
+Diffuse and OpenGL normals in lawns/bentgrass.webp and lawns/sward.webp.
+
+Grass Ground by Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+Diffuse variation in lawns/sward.webp and lawns/aggregate.webp.
+
+Brushed Concrete by Dimitrios Savva (photography) and Dario Barresi (processing)
+https://polyhaven.com/a/brushed_concrete
+Diffuse and roughness in lawns/aggregate.webp.
+
+US Department of Agriculture, National Agriculture Imagery Program (NAIP)
+https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP_plus/ImageServer
+The local Evanston orthophoto supplies the broad canopy, light and moisture
+estimates in lawns/site.webp. This is a derivative of public domain imagery.
+
+Blade geometry and the filament masks in lawns/filaments.webp are original.
+Layout uses the district's credited roads, areas and municipal building data.
+No imagery from the reference video is included.

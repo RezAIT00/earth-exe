@@ -1,0 +1,65 @@
+Earth.exe pedestrians
+
+Original source art by Grab3D. The four rigged GLB downloads include
+textures, 24-bone Meshy auto-rigs and walk and run clips. Grab3D describes
+these models as AI-generated and refined in Blender. Both the model pages
+and the Armature extras in each downloaded file identify the license as
+CC0 1.0 Universal. The converter checks that license field on each import.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Man in T-Shirt
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://grab3d.com/dl/man-in-t-shirt-rigged/man-in-t-shirt-rigged.glb
+Source SHA-256 FD28741177F5DDA9942AA444B3035D11D07D80F7B70044445ECECB1586D98D5F
+
+Woman in Sweater
+https://grab3d.com/models/characters/woman-in-sweater/
+https://grab3d.com/dl/woman-in-sweater-rigged/woman-in-sweater-rigged.glb
+Source SHA-256 6241E2C7E4CD75AA4F303919B1FE78407BB5D30BAA2F6B874F6FB9054420DC83
+
+Business Woman
+https://grab3d.com/models/characters/business-woman/
+https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb
+Source SHA-256 56B7F7E3917760CB7B86AA8EF4011940431FD8D379264472955F47B45D2CFF0A
+
+Hiker
+https://grab3d.com/models/characters/hiker/
+https://grab3d.com/dl/hiker-rigged/hiker-rigged.glb
+Source SHA-256 1235034C1D7224AEBA9A51FE528BF80A19CD37BA67A8897A4A07D8781B96FBB1
+
+Runtime derivatives
+
+The asset and rendering details here supersede the first procedural figure
+description in crowds.md. The placement, simulation and rescue API still
+apply. Both rendering and rescue queries use the current crater floor.
+
+The four local actor folders in public/crowds each include two mesh
+resolutions, compact skin weights, reprojected colour and tangent-space
+normal maps, a 72 by 69 half-float pose texture and two shoe contact tracks
+for shadows that follow the heel and toe. The motions include
+adjusted shoulder and forearm pivots, sole height correction, two authored
+idle poses and a protective crouch. The colour and depth shaders share the
+same GPU skinning. Wardrobe colours, complexion, stature, build and stride
+vary per resident. The game uses no external model service at runtime.
+
+Desktop can draw up to 100 textured residents, including up to 12 in the
+highest detail at about 14,700 triangles each. The other skin meshes use
+3,500 to 5,900 triangles. Low and mobile draw at most 42 textured residents
+with the smaller meshes, a reduced colour map and soft contact shadows.
+All tiers use the original procedural batches at long range and as a
+fallback during loading or after a failed asset request.
+
+Rebuilding and checking
+
+The checked-in .bin and .webp files work without the offline authoring tools.
+Run node tools/crowds/pack.mjs from the project root to import the sources
+and rebuild them. The converter uses Three, meshoptimizer and sharp,
+plus Python with xatlas, NumPy, SciPy, Numba and OpenCV. Sources and
+intermediates are cached under artifacts/crowds/ref. The --reuse option
+keeps the existing texture reprojections when iterating on animation.
+
+The targeted tests are in tests/crowds/actors.test.ts and crowds.test.ts.
+The optional tools/crowds/wardrobe.ts shows both skin resolutions under
+neutral light using Python, ModernGL, NumPy and Pillow. With the existing
+lab server running, node tools/crowds/check.mjs final and
+node tools/crowds/check.mjs mobile --low capture street views in sequence.

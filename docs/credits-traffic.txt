@@ -1,0 +1,23 @@
+Traffic
+
+Urban Street 01 by Andreas Mischok, published by Poly Haven
+https://polyhaven.com/a/urban_street_01
+CC0 1.0 Universal
+https://polyhaven.com/en/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source panorama
+https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_01_1k.hdr
+
+The vehicle paint, glass, lamps and chrome sample a local derivative of
+this panorama. tools/traffic/probe.mjs decodes the 1K HDR, log-encodes its
+linear RGB radiance and writes public/traffic/street.webp (125,200 bytes).
+The original HDR is only used during conversion and is not shipped.
+
+Vehicle geometry, tread patterns, trim, markings, plates and materials
+in src/systems/traffic are generated specifically for this project.
+The vehicle subsystem includes no external models.
+
+Visual reference for taxi proportions and livery only
+https://commons.wikimedia.org/wiki/File:NYC_Taxi_Toyota_Camry_(53246681657).jpg
+No pixels from this reference are included in the project.
